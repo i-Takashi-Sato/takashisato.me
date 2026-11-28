@@ -634,7 +634,7 @@ def utility_page(
                         "url": f"{SITE}/{slug}",
                         "name": title,
                         "description": description,
-                        "dateModified": "2026-11-28" if slug == "colophon.html" else UPDATED,
+                        "dateModified": "2026-11-29" if slug == "colophon.html" else UPDATED,
                         "author": {"@id": AUTHOR_ID},
                     },
                     AUTHOR,
