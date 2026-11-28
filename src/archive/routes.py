@@ -45,7 +45,7 @@ def public_pages(records: tuple[Publication, ...] | None = None) -> tuple[Public
         PublicPage("/papers/", "2026-11-28"),
         *(PublicPage(work.path, TRILOGY_PAGE_DATES.get(work.path, work.revised or work.published)) for work in records),
         PublicPage("/about.html", "2026-11-28"),
-        PublicPage("/colophon.html", "2026-11-28"),
+        PublicPage("/colophon.html", "2026-11-29"),
         PublicPage("/privacy.html", UPDATED),
         PublicPage("/security.html", UPDATED),
     )
