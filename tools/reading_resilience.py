@@ -111,6 +111,10 @@ def run(engine: str) -> int:
                       });
                     }""")
                     metrics["authorIdentity"] = identity
+                    metrics["identityContainer"] = page.evaluate("""() => {
+                      const c = document.querySelector('.portrait-inner'), style = getComputedStyle(c);
+                      return {rootFont: getComputedStyle(document.documentElement).fontSize, containerFont: style.fontSize, width: c.getBoundingClientRect().width, clientWidth: c.clientWidth, padding: [style.paddingLeft, style.paddingRight], type: style.containerType, name: style.containerName};
+                    }""")
                     if len(identity) != 2 or any(row["width"] <= 0 or row["height"] <= 0 or row["left"] < -3 or row["right"] > width + 3 or not row["textFits"] for row in identity):
                         problems.append("author identity text is clipped, outside viewport, or collapsed")
                     if mode == "large-text" and (len(identity) != 2 or identity[1]["writingMode"] != "horizontal-tb"):
