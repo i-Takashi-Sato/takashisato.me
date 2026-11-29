@@ -78,7 +78,7 @@ def head(
 
     newsreader_preload = (
         f'\n          <link rel="preload" href="{asset_url("fonts/Newsreader-Variable.woff2")}" as="font" type="font/woff2" crossorigin>'
-        if path in ("/", "/papers/", "/publications/", "/about.html") or paper is not None else ""
+        if not robots.startswith("noindex") and (path in ("/", "/papers/", "/publications/", "/about.html") or paper is not None) else ""
     )
 
     research_material_preload = ""
