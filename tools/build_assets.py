@@ -154,29 +154,28 @@ def editorial_font_payloads() -> dict[str, bytes]:
     return payloads
 
 
-def build_assets() -> None:
-    # Temporary release staging: export the exact deterministic small texture.
+def responsive_material_payloads() -> dict[str, bytes]:
+    """Derive the small plate texture without modifying the full-size source."""
     from io import BytesIO
-    from base64 import b64encode
-    from hashlib import sha256
     from PIL import Image
+
     with Image.open(ROOT / asset_path("research-metal.webp")) as original:
         small = original.convert("RGB").resize((1400, 821), Image.Resampling.LANCZOS)
     output = BytesIO()
     small.save(output, format="WEBP", quality=56, method=6)
     data = output.getvalue()
-    print(f"METAL_SMALL_SIZE {len(data)} SHA256 {sha256(data).hexdigest()}")
-    print("METAL_SMALL_BEGIN")
-    encoded = b64encode(data).decode("ascii")
-    for i in range(0, len(encoded), 240):
-        print(encoded[i:i + 240])
-    print("METAL_SMALL_END")
+    if len(data) > 25_000:
+        raise ValueError("Responsive research texture exceeds 25 KB")
+    return {"research-metal-small.webp": data}
+
+
+def build_assets() -> None:
     build_name_font()
     validate_source_inventory(STYLE_SOURCES, ROOT / "src/styles", ".css")
     validate_source_inventory(SCRIPT_SOURCES, ROOT / "src/scripts", ".js")
     # Frozen original font sources are not overwritten. Current references
     # always use exact content-addressed paths, never mutable aliases.
-    publish_assets(editorial_font_payloads())
+    publish_assets({**editorial_font_payloads(), **responsive_material_payloads()})
     css = minify_css(join_sources(STYLE_SOURCES))
     for name in FONT_NAMES + MATERIAL_NAMES:
         css = css.replace("/assets/" + name, asset_path(name).removeprefix("assets/"))

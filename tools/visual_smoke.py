@@ -451,10 +451,18 @@ def material_interaction_errors(browser, errors: list[str]) -> None:
     response = page.request.get(BASE + asset_url("research-metal.webp"))
     if not response.ok or not response.body().startswith(b"RIFF"):
         errors.append("material interaction: research metal unavailable")
+    small_response = page.request.get(BASE + asset_url("research-metal-small.webp"))
+    if not small_response.ok or not small_response.body().startswith(b"RIFF"):
+        errors.append("material interaction: responsive research metal unavailable")
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(BASE + PAGES["home"], wait_until="networkidle")
+    if asset_url("research-metal-small.webp") not in page.locator(".identity-art").evaluate("el => getComputedStyle(el).backgroundImage"):
+        errors.append("material interaction: mobile home uses wrong texture")
+    page.set_viewport_size({"width": 1440, "height": 900})
     for name, selector in (("home", ".identity-instruments .map-glyph"), ("papers", ".map-glyph"), ("part1", ".paper-apparatus"), ("part2", ".paper-apparatus"), ("part3", ".paper-apparatus")):
         page.goto(BASE + PAGES[name], wait_until="networkidle")
         for element in page.locator(selector).all():
-            if asset_url("research-metal.webp") not in element.evaluate("el => getComputedStyle(el).backgroundImage"):
+            if asset_url("research-metal-small.webp") not in element.evaluate("el => getComputedStyle(el).backgroundImage"):
                 errors.append(f"material interaction: {name} plate missing research metal")
     page.goto(BASE + PAGES["about"], wait_until="networkidle")
     paper = page.locator(".portrait-chamber")

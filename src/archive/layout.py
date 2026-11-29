@@ -73,14 +73,22 @@ def head(
 
     author_material_preload = (
         f'\n          <link rel="preload" href="{asset_url("author-paper.webp")}" as="image" type="image/webp" fetchpriority="high">'
-        f'\n          <link rel="preload" href="{asset_url("fonts/Newsreader-Variable.woff2")}" as="font" type="font/woff2" crossorigin>'
         if path == "/about.html" else ""
     )
 
-    research_material_preload = (
-        f'\n          <link rel="preload" href="{asset_url("research-metal.webp")}" as="image" type="image/webp" fetchpriority="high">'
-        if path == "/" or paper is not None else ""
+    newsreader_preload = (
+        f'\n          <link rel="preload" href="{asset_url("fonts/Newsreader-Variable.woff2")}" as="font" type="font/woff2" crossorigin>'
+        if path in ("/", "/papers/", "/publications/", "/about.html") or paper is not None else ""
     )
+
+    research_material_preload = ""
+    if path == "/":
+        research_material_preload = (
+            f'\n          <link rel="preload" href="{asset_url("research-metal.webp")}" as="image" type="image/webp" fetchpriority="high" media="(min-width:900px)">'
+            f'\n          <link rel="preload" href="{asset_url("research-metal-small.webp")}" as="image" type="image/webp" fetchpriority="high" media="(width &lt; 900px)">'
+        )
+    elif paper is not None:
+        research_material_preload = f'\n          <link rel="preload" href="{asset_url("research-metal-small.webp")}" as="image" type="image/webp" fetchpriority="high">'
 
     name_preload = (
         f'\n          <link rel="preload" href="/{NAME_FONT_PATH}" as="font" type="font/woff2" crossorigin>'
@@ -136,7 +144,7 @@ def head(
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
           <link rel="alternate icon" href="/favicon.ico">
           <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-          <link rel="preload" href="{asset_url("fonts/InterVariable.woff2")}" as="font" type="font/woff2" crossorigin>{author_material_preload}{research_material_preload}{name_preload}
+          <link rel="preload" href="{asset_url("fonts/InterVariable.woff2")}" as="font" type="font/woff2" crossorigin>{author_material_preload}{newsreader_preload}{research_material_preload}{name_preload}
           <meta property="og:type" content="{og_type}">
           <meta property="og:locale" content="en_US">
           <meta property="og:site_name" content="{SITE_NAME}">

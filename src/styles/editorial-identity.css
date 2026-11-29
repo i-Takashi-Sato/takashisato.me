@@ -12,8 +12,6 @@
   }
   html body[data-page=about] .portrait-chamber {
     background-image: linear-gradient(110deg,rgba(18,18,18,.62),rgba(18,18,18,.48) 58%,rgba(18,18,18,.72)),url("/assets/author-paper.webp");
-    background-size: cover;
-    background-position: center;
   }
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.identity-masthead span,.portrait-mast p,.eyebrow,.label,.sequence-function,.identity-art-head span) {
     color: var(--ink-soft);
@@ -22,7 +20,7 @@
   }
   html body[data-page=home] .identity-art .identity-art-head span,
   html body[data-page=about] .portrait-chamber *:is(.portrait-mast p,.breadcrumbs,.breadcrumbs a,.breadcrumbs span),
-  html body .site-footer *:is(.eyebrow,.label) {
+  html body[data-page] .site-footer *:is(.eyebrow,.label) {
     color: #bdbcb8;
   }
   html body[data-page=home] .identity-masthead span,
@@ -30,7 +28,7 @@
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) .button.button {
     background: transparent; color: inherit; border: 0; border-radius: 0; box-shadow: none;
     border-bottom: 1px solid color-mix(in srgb,currentColor 38%,transparent);
-    padding: .72rem 0 .4rem; min-height: 44px; display: inline-flex; align-items: flex-end; gap: .45rem;
+    padding: .72rem 0 .4rem; min-height: 44px; display: inline-flex; align-items: center; gap: .45rem;
     font-family: var(--editorial-apparatus); font-size: .98rem; font-weight: 500; letter-spacing: -.005em;
   }
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) .button.button.primary { background: transparent; color: inherit; border: 0; border-bottom: 2px solid currentColor; font-weight: 620; }
@@ -38,7 +36,7 @@
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) .button.button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.identity-actions,.paper-actions) { gap: 2.4rem; align-items: flex-end; }
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.content section>p:not(.eyebrow,.caveat,.protocol-note),.content section>ul>li,.content .fact p,.identity-detail,.section-intro,.page-deck,.sequence-copy,.portrait-position p:not(.portrait-question),.portrait-record-grid p:not(.eyebrow,.portrait-note),.boundary p) {
-    font-family: var(--editorial-prose); font-optical-sizing: auto; letter-spacing: 0;
+    font-family: var(--editorial-prose); letter-spacing: 0;
     font-variant-numeric: lining-nums proportional-nums; hanging-punctuation: first allow-end; text-wrap: pretty;
   }
   html body[data-tone^=part-] .content section>p:not(.eyebrow,.caveat,.protocol-note),
@@ -50,17 +48,18 @@
   html body[data-tone^=part-] .content .fact p { font-size: 1.02rem; line-height: 1.5; }
   html body[data-tone^=part-] .content *:is(.eyebrow,.caveat,.protocol-note) { font-family: var(--editorial-apparatus); }
   html body[data-tone^=part-] .caveat { background: transparent; border-left: 1px solid color-mix(in srgb,currentColor 45%,transparent); padding: .15rem 0 .15rem 1.1rem; color: var(--ink-soft); font-size: .92rem; }
-  html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.sequence-title,.section-head h2,.content h2,.page-hero h1,.paper-intro h1,.paper-subtitle,.portrait-record-grid h2:not(.eyebrow)) {
-    font-family: var(--editorial-prose); font-optical-sizing: auto; font-weight: 420; letter-spacing: -.012em;
+  html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.sequence-title,.section-head h2,.content h2,.page-hero h1,.portrait-record-grid h2:not(.eyebrow)) {
+    font-family: var(--editorial-prose); font-weight: 420; letter-spacing: -.012em;
   }
   html body:is([data-page=home],[data-page=papers],[data-page=publications]) .sequence-title { font-size: clamp(1.75rem,1.2rem + 1.5vw,2.7rem); line-height: 1.1; }
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) .section-head h2 { font-size: clamp(2.1rem,1.3rem + 2.2vw,3.5rem); line-height: 1.06; max-width: 17em; }
   html body:is([data-page=papers],[data-page=publications]) .page-hero h1 { font-size: clamp(2.8rem,1.6rem + 3.6vw,5.6rem); line-height: 1.02; font-weight: 400; max-width: 14em; }
   html body[data-tone^=part-] .content h2 { font-size: clamp(1.9rem,1.35rem + 1.3vw,2.75rem); line-height: 1.08; }
   html body[data-tone^=part-] .paper-intro h1 { font-family: var(--editorial-prose); letter-spacing: -.012em; font-size: clamp(2.5rem,1.5rem + 3vw,4.6rem); line-height: 1.03; max-width: 15em; font-weight: 400; }
-  html body[data-tone^=part-] .paper-subtitle { font-style: italic; font-weight: 360; letter-spacing: 0; }
+  html body[data-tone^=part-] .paper-subtitle { font-family: var(--editorial-prose); font-weight: 360; letter-spacing: 0; }
   html body:is([data-page=home],[data-page=papers],[data-page=publications]) .sequence-copy { font-size: 1.1rem; line-height: 1.5; max-width: 36em; }
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-tone^=part-]) *:is(.page-deck,.section-intro) { font-size: clamp(1.15rem,1.02rem + .35vw,1.35rem); line-height: 1.48; max-width: 33em; }
+  html body[data-page=papers] .boundary,
   html body[data-tone^=part-] .boundary { border: 0; box-shadow: none; }
   html body[data-tone^=part-] .boundary p { font-size: 1.08rem; line-height: 1.55; max-width: 34em; }
   html body[data-page=home] .identity-copy h1 { letter-spacing: -.052em; font-weight: 480; line-height: .9; }
@@ -78,6 +77,10 @@
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) .site-footer .footer-wordmark { font-size: clamp(2rem,4vw,3.4rem); letter-spacing: -.04em; }
   html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.ja-evidence p,[lang="ja"]>p,section[lang="ja"] p) {
     font-family: "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif; line-height: 1.95; letter-spacing: .04em; max-width: 38em; line-break: strict; text-align: justify; text-justify: inter-character;
+  }
+  html body[data-tone^=part-] .button>span { line-height: 1; }
+  @media (width < 900px) {
+    html body[data-page=home] .identity-art { background-image: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),url("/assets/research-metal-small.webp"); }
   }
   @media (max-width: 760px) {
     html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.identity-actions,.paper-actions) { gap: 1.6rem; }
