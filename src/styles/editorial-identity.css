@@ -81,7 +81,7 @@
   }
   @media (max-width: 760px) {
     html body:is([data-page="home"],[data-page="papers"],[data-page="publications"],[data-page="about"],[data-tone^="part-"]) :is(.identity-actions,.paper-actions) { gap: 1.6rem; }
-    html body[data-page="about"] .portrait-signature { width: 11.5rem; justify-self: start; margin-top: 1.4rem; }
+    html body[data-page="about"] .portrait-signature { width: min(100%,11.5rem); justify-self: start; margin-top: 1.4rem; }
     html body[data-tone^="part-"] .content section>p:not(.eyebrow,.caveat,.protocol-note) { font-size: 1.125rem; }
   }
 }
