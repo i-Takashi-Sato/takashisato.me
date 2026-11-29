@@ -17,6 +17,8 @@ MANIFEST = ROOT / "src/archive/asset-manifest.json"
 # Freeze the exact legacy bytes of the last public base, a311ddf. These
 # are still served and byte-audited; a new release never overwrites them.
 LEGACY_DIGESTS = {
+    "author-paper.webp": "9e7ffdb216ba474920abe466566734f33e33981a1647637058722264e417826e",
+    "research-metal.webp": "991c61263406b977f10b94dad4481afdde30f929028f33245e1c4349aed9c22c",
     "fonts/InterVariable.woff2": "dd8a4575be9806105ac3decd02805cd2782fe7c05abb02c582316bc436ce03ae",
     "fonts/MeaCulpa.woff2": "b3907e33232e370842e8a07b773bcb6b5c3743eb19a7308bdccf08bd145b39d1",
     "fonts/Newsreader-Variable.woff2": "01817351be3edfc1714fe6d60ddea6a22a169a5ebd033b50c7f9495e5d9c386a",
