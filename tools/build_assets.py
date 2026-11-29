@@ -121,6 +121,14 @@ def editorial_font_payloads() -> dict[str, bytes]:
         lo, hi = int(parts[0], 16), int(parts[-1], 16)
         codepoints.update(range(lo, hi + 1))
     expected = codepoints.intersection(source.getBestCmap())
+    # The approved editorial role uses reading-size letterforms at all scales.
+    # Keep the weight axis variable, but avoid downloading unused optical masters.
+    from fontTools.varLib.instancer import instantiateVariableFont
+    original_axes = {axis.axisTag: axis for axis in source["fvar"].axes}
+    if "opsz" in original_axes:
+        optical = original_axes["opsz"]
+        reading_size = min(optical.maxValue, max(optical.minValue, 20))
+        source = instantiateVariableFont(source, {"opsz": reading_size}, inplace=True)
     axes = [(axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) for axis in source["fvar"].axes]
     options = subset.Options()
     options.recalc_timestamp = False
@@ -145,6 +153,7 @@ def editorial_font_payloads() -> dict[str, bytes]:
     payloads[name] = data
     # Staging-only diagnostic: recover the deterministic public font bytes from CI.
     from base64 import b64encode
+    print(f"EDITORIAL_FONT_SIZE {len(data)} AXES {axes}")
     print("EDITORIAL_FONT_BEGIN")
     encoded = b64encode(data).decode("ascii")
     for i in range(0, len(encoded), 240):
