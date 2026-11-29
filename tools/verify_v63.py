@@ -366,7 +366,7 @@ def audit_content(errors: list[str]) -> None:
     for rel, html in [("index.html", home), ("about.html", about)]:
         if "<title>Takashi Sato (佐藤貴士) — " not in html:
             fail(errors, f"{rel}: bilingual identity title missing")
-    if '<link rel="preload" href="/assets/author-paper.webp" as="image" type="image/webp" fetchpriority="high">' not in about or "/assets/author-paper.webp" in home:
+    if f'<link rel="preload" href="{asset_url("author-paper.webp")}" as="image" type="image/webp" fetchpriority="high">' not in about or asset_url("author-paper.webp") in home:
         fail(errors, "author-only material preload contract violated")
     newsreader_preload = f'<link rel="preload" href="{asset_url("fonts/Newsreader-Variable.woff2")}" as="font" type="font/woff2" crossorigin>'
     if newsreader_preload not in about or newsreader_preload in home:
@@ -491,9 +491,10 @@ def audit_assets(errors: list[str]) -> None:
     limits = {"site.css": 100_000, "site.js": 20_000,
               "fonts/InterVariable.woff2": 100_000,
               "fonts/Newsreader-Variable.woff2": 150_000,
-              "fonts/MeaCulpa.woff2": 50_000}
+              "fonts/MeaCulpa.woff2": 50_000,
+              "author-paper.webp": 100_000, "research-metal.webp": 80_000}
     for name in actual_assets - expected_assets:
-        match = re.fullmatch(r"(.+)\.([0-9a-f]{64})\.(css|js|woff2|jpg)", name)
+        match = re.fullmatch(r"(.+)\.([0-9a-f]{64})\.(css|js|woff2|jpg|webp)", name)
         if not match:
             continue
         legacy_name = f"{match[1]}.{match[3]}"
@@ -519,6 +520,12 @@ def audit_assets(errors: list[str]) -> None:
             fail(errors, "research metal texture violates the local asset budget")
     if hashlib.sha256(metal.read_bytes()).hexdigest() != "991c61263406b977f10b94dad4481afdde30f929028f33245e1c4349aed9c22c":
         fail(errors, "research metal texture digest mismatch")
+    # Current E materials are separate immutable assets; the old aliases remain intact.
+    for name, dimensions, budget in (("author-paper.webp", (2576, 1717), 100_000), ("research-metal.webp", (2576, 1511), 80_000)):
+        current = ROOT / asset_path(name)
+        with Image.open(current) as image:
+            if image.format != "WEBP" or image.size != dimensions or current.stat().st_size > budget or image.getexif():
+                fail(errors, f"editorial material contract violated: {name}")
     css = (ROOT / runtime_path("site.css")).read_text(encoding="utf-8")
     js = (ROOT / runtime_path("site.js")).read_text(encoding="utf-8")
     if css.count("{") != css.count("}"):

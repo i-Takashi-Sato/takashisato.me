@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.archive.runtime_assets import FONT_NAMES, asset_path, publish_assets
+from src.archive.runtime_assets import FONT_NAMES, MATERIAL_NAMES, asset_path, publish_assets
 from build_name_font import build_name_font
 
 STYLE_SOURCES = (
@@ -109,7 +109,7 @@ def build_assets() -> None:
     # always use exact content-addressed paths, never mutable aliases.
     publish_assets({name: (ROOT / "assets" / name).read_bytes() for name in FONT_NAMES})
     css = minify_css(join_sources(STYLE_SOURCES))
-    for name in FONT_NAMES:
+    for name in FONT_NAMES + MATERIAL_NAMES:
         css = css.replace("/assets/" + name, asset_path(name).removeprefix("assets/"))
     publish_assets({
         "site.css": css.encode("utf-8"),

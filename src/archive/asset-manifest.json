@@ -1,4 +1,5 @@
 {
+  "author-paper.webp": "assets/author-paper.a4fff2dc9ae2f583e779222baa6b55e6514c236d02c5daecb651ab3a433c4adc.webp",
   "fonts/InterVariable.woff2": "assets/fonts/InterVariable.dd8a4575be9806105ac3decd02805cd2782fe7c05abb02c582316bc436ce03ae.woff2",
   "fonts/MeaCulpa.woff2": "assets/fonts/MeaCulpa.b3907e33232e370842e8a07b773bcb6b5c3743eb19a7308bdccf08bd145b39d1.woff2",
   "fonts/Newsreader-Variable.woff2": "assets/fonts/Newsreader-Variable.01817351be3edfc1714fe6d60ddea6a22a169a5ebd033b50c7f9495e5d9c386a.woff2",
@@ -9,6 +10,7 @@
   "og/part1.jpg": "assets/og/part1.da10a3aca24c53eb3cdde3d5cd78e6093a5e048cd17643adfdea57aec898174c.jpg",
   "og/part2.jpg": "assets/og/part2.51e707c2455f7ce724e626a58ae4699cc60aed2da649778f39650b666a7ed495.jpg",
   "og/part3.jpg": "assets/og/part3.4ec77a7d13953d480f59f27d79e993a8615ca26aa3cb8796fe7dea90d3e8cd19.jpg",
+  "research-metal.webp": "assets/research-metal.72ef3489cda87669c2f5e191a020ab00ff7f8694e9781cc640627cd8c904ddd3.webp",
   "site.css": "assets/site.e0c2e7827350e1ce4f3e856b83a6c178abeaa394709465d16e26dc8bcd167e14.css",
   "site.js": "assets/site.3167074d934c075877dc01b5c874cc147f84eca53208185f8dc65c3151f8ed7c.js"
 }

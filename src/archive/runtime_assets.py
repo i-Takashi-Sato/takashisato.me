@@ -10,7 +10,8 @@ NAME_FONT_PATH = "assets/fonts/TakashiNameSerif.fcd03174884134e07fedbe5c8f361d37
 RUNTIME_NAMES = ("site.css", "site.js")
 FONT_NAMES = ("fonts/InterVariable.woff2", "fonts/Newsreader-Variable.woff2", "fonts/MeaCulpa.woff2")
 OG_NAMES = tuple(f"og/{name}.jpg" for name in ("home", "papers", "part1", "part2", "part3", "about", "archive"))
-ASSET_NAMES = RUNTIME_NAMES + FONT_NAMES + OG_NAMES
+MATERIAL_NAMES = ("author-paper.webp", "research-metal.webp")
+ASSET_NAMES = RUNTIME_NAMES + FONT_NAMES + OG_NAMES + MATERIAL_NAMES
 MANIFEST = ROOT / "src/archive/asset-manifest.json"
 
 # Freeze the exact legacy bytes of the last public base, a311ddf. These
