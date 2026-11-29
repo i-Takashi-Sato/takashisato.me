@@ -419,7 +419,7 @@ def audit_content(errors: list[str]) -> None:
                                 fail(errors, f"historical checker output mismatch: {n}")
     if f'href="/reproduction/v5.9/part3-historical-checker.zip" download' not in (ROOT / "papers/part3.html").read_text(encoding="utf-8"):
         fail(errors, "historical checker download link missing")
-    if '"dateModified":"2026-11-28"' not in (ROOT / "colophon.html").read_text(encoding="utf-8"):
+    if '"dateModified":"2026-11-29"' not in (ROOT / "colophon.html").read_text(encoding="utf-8"):
         fail(errors, "colophon.html: structured revision date mismatch")
     if "It is not an independent third-party replication." not in home:
         fail(errors, "index.html: author-side verification disclosure missing")
