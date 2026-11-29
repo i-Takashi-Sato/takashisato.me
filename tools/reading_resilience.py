@@ -108,13 +108,22 @@ def run(engine: str) -> int:
                         return {text: el.textContent.trim(), writingMode: getComputedStyle(el).writingMode,
                           width: r.width, height: r.height, left: r.left, right: r.right,
                           top: r.top, bottom: r.bottom,
+                          // Vertical font ranges can extend beyond the narrow inline box
+                          // in Gecko without clipping. Test actual viewport bounds for
+                          // vertical ink; retain element containment for horizontal text.
                           textFits: rects.length > 0 && rects.every(t =>
-                            t.left >= Math.max(-3, r.left - 3) && t.right <= Math.min(innerWidth + 3, r.right + 3))};
+                            t.left >= -3 && t.right <= innerWidth + 3 &&
+                            (getComputedStyle(el).writingMode !== 'horizontal-tb' ||
+                             (t.left >= r.left - 3 && t.right <= r.right + 3))),
+                          rects: rects.map(t => ({left:t.left,right:t.right,top:t.top,bottom:t.bottom}))};
                       });
                       const overlap = entries.length === 2 &&
                         Math.min(entries[0].right, entries[1].right) > Math.max(entries[0].left, entries[1].left) &&
                         Math.min(entries[0].bottom, entries[1].bottom) > Math.max(entries[0].top, entries[1].top);
-                      return {entries, overlap, scrollWidth: document.documentElement.scrollWidth};
+                      const inkOverlap = entries.length === 2 && entries[0].rects.some(a =>
+                        entries[1].rects.some(b => Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 &&
+                          Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1));
+                      return {entries, overlap: overlap || inkOverlap, scrollWidth: document.documentElement.scrollWidth};
                     }"""
                     def identity_safe(report):
                         rows = report["entries"]
