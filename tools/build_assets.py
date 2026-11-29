@@ -101,13 +101,65 @@ def validate_source_inventory(paths: tuple[Path, ...], directory: Path, suffix: 
         raise ValueError(f"Source inventory mismatch: missing={missing}, unused={unused}, duplicate={len(declared) != len(paths)}")
 
 
+def editorial_font_payloads() -> dict[str, bytes]:
+    """Retain the source fonts and subset Newsreader to its declared web repertoire."""
+    from io import BytesIO
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
+
+    payloads = {name: (ROOT / "assets" / name).read_bytes() for name in FONT_NAMES}
+    name = "fonts/Newsreader-Variable.woff2"
+    source = TTFont(BytesIO(payloads[name]), recalcTimestamp=False)
+    css = (ROOT / "src/styles/base.css").read_text(encoding="utf-8")
+    face = re.search(r'@font-face\s*\{[^{}]*font-family:\s*"Newsreader Variable"[^{}]*\}', css)
+    if not face:
+        raise ValueError("Newsreader face missing")
+    ranges = re.search(r"unicode-range:\s*([^;]+);", face.group()).group(1)
+    codepoints = set()
+    for value in ranges.split(","):
+        parts = value.strip().removeprefix("U+").split("-")
+        lo, hi = int(parts[0], 16), int(parts[-1], 16)
+        codepoints.update(range(lo, hi + 1))
+    expected = codepoints.intersection(source.getBestCmap())
+    axes = [(axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) for axis in source["fvar"].axes]
+    options = subset.Options()
+    options.recalc_timestamp = False
+    options.layout_features = ["*"]
+    options.name_IDs = ["*"]
+    options.name_legacy = True
+    options.name_languages = ["*"]
+    subsetter = subset.Subsetter(options=options)
+    subsetter.populate(unicodes=expected)
+    subsetter.subset(source)
+    source.flavor = "woff2"
+    output = BytesIO()
+    source.save(output)
+    data = output.getvalue()
+    rebuilt = TTFont(BytesIO(data), recalcTimestamp=False)
+    if not expected.issubset(rebuilt.getBestCmap()):
+        raise ValueError("Newsreader subset lost supported characters")
+    if axes != [(axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) for axis in rebuilt["fvar"].axes]:
+        raise ValueError("Newsreader subset changed variation axes")
+    if len(data) >= len(payloads[name]):
+        raise ValueError("Newsreader subset did not reduce transfer size")
+    payloads[name] = data
+    # Staging-only diagnostic: recover the deterministic public font bytes from CI.
+    from base64 import b64encode
+    print("EDITORIAL_FONT_BEGIN")
+    encoded = b64encode(data).decode("ascii")
+    for i in range(0, len(encoded), 240):
+        print(encoded[i:i + 240])
+    print("EDITORIAL_FONT_END")
+    return payloads
+
+
 def build_assets() -> None:
     build_name_font()
     validate_source_inventory(STYLE_SOURCES, ROOT / "src/styles", ".css")
     validate_source_inventory(SCRIPT_SOURCES, ROOT / "src/scripts", ".js")
     # Frozen original font sources are not overwritten. Current references
     # always use exact content-addressed paths, never mutable aliases.
-    publish_assets({name: (ROOT / "assets" / name).read_bytes() for name in FONT_NAMES})
+    publish_assets(editorial_font_payloads())
     css = minify_css(join_sources(STYLE_SOURCES))
     for name in FONT_NAMES + MATERIAL_NAMES:
         css = css.replace("/assets/" + name, asset_path(name).removeprefix("assets/"))
