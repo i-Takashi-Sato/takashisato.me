@@ -107,7 +107,8 @@ def editorial_font_payloads() -> dict[str, bytes]:
     from fontTools import subset
     from fontTools.ttLib import TTFont
 
-    payloads = {name: (ROOT / "assets" / name).read_bytes() for name in FONT_NAMES}
+    payloads = {name: (ROOT / (asset_path(name) if name == "fonts/JaIndexSans-Medium.woff2" else "assets/" + name)).read_bytes() for name in FONT_NAMES}
+    # The supplied Japanese index subset is already content-addressed. Never create a mutable alias.
     name = "fonts/Newsreader-Variable.woff2"
     source = TTFont(BytesIO(payloads[name]), recalcTimestamp=False)
     css = (ROOT / "src/styles/base.css").read_text(encoding="utf-8")

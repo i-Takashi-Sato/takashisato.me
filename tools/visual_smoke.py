@@ -454,6 +454,47 @@ def material_interaction_errors(browser, errors: list[str]) -> None:
     small_response = page.request.get(BASE + asset_url("research-metal-small.webp"))
     if not small_response.ok or not small_response.body().startswith(b"RIFF"):
         errors.append("material interaction: responsive research metal unavailable")
+    # Stillness by default: feedback belongs to the link, not the conceptual diagram.
+    snapshot = """el => [el, ...el.querySelectorAll('i')].map(node => {
+        const style = getComputedStyle(node);
+        return [style.scale, style.translate, style.transform, style.left];
+    })"""
+    for reduced_motion in ("no-preference", "reduce"):
+        page.emulate_media(reduced_motion=reduced_motion)
+        for name in ("home", "papers"):
+            for part in ("1", "2", "3"):
+                page.goto(BASE + PAGES[name], wait_until="networkidle")
+                node = page.locator(f'.research-map-node[data-part="{part}"]')
+                node.scroll_into_view_if_needed()
+                page.mouse.move(0, 0)
+                page.wait_for_timeout(400)
+                glyph = node.locator(".map-glyph")
+                resting = glyph.evaluate(snapshot)
+                before = node.bounding_box()
+                node.hover()
+                for delay in (0, 80, 320):
+                    if delay:
+                        page.wait_for_timeout(delay)
+                    if glyph.evaluate(snapshot) != resting:
+                        errors.append(f"{name} instrument {part}/{reduced_motion}: diagram changed on hover")
+                after = node.bounding_box()
+                if not before or not after or any(abs(before[k] - after[k]) > 1 for k in ("x", "y", "width", "height")):
+                    errors.append(f"{name} instrument {part}: hover changed link geometry")
+                if node.locator("b").evaluate("el => getComputedStyle(el).textDecorationLine") != "underline":
+                    errors.append(f"{name} instrument {part}: missing hover acknowledgement")
+                page.mouse.move(0, 0)
+                page.wait_for_timeout(400)
+                if glyph.evaluate(snapshot) != resting:
+                    errors.append(f"{name} instrument {part}: diagram changed after hover")
+                # Simulate keyboard modality before focusing the link.
+                page.keyboard.press("Tab")
+                node.focus()
+                if not node.evaluate("el => el.matches(':focus-visible')"):
+                    errors.append(f"{name} instrument {part}: keyboard focus not visible")
+                if glyph.evaluate(snapshot) != resting:
+                    errors.append(f"{name} instrument {part}: diagram changed on keyboard focus")
+                node.evaluate("el => el.blur()")
+    page.emulate_media(reduced_motion="no-preference")
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE + PAGES["home"], wait_until="networkidle")
     if asset_url("research-metal-small.webp") not in page.locator(".identity-art").evaluate("el => getComputedStyle(el).backgroundImage"):
@@ -594,6 +635,37 @@ def concept_register_errors(browser, errors: list[str]) -> None:
 
 
 
+JA_INDEX_GEOMETRY = """() => {
+    const selectors = '#japanese .section-head>.label,#japanese .record-row>div:first-child>.label,#japanese .ja-evidence>h3';
+    return [...document.querySelectorAll(selectors)].map(el => {
+        const style = getComputedStyle(el), box = el.getBoundingClientRect();
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const glyphs = [];
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            for (let i = 0; i < node.length; i++) {
+                if (!node.data[i].trim()) continue;
+                const range = document.createRange();
+                range.setStart(node, i); range.setEnd(node, i + 1);
+                const rect = range.getBoundingClientRect();
+                glyphs.push({text:node.data[i], top:rect.top, bottom:rect.bottom,
+                    left:rect.left, right:rect.right, width:rect.width, height:rect.height});
+            }
+        }
+        const font = parseFloat(style.fontSize);
+        const gaps = glyphs.slice(1).map((g,i) => g.top - glyphs[i].bottom);
+        const advances = glyphs.slice(1).map((g,i) => (g.top + g.bottom - glyphs[i].top - glyphs[i].bottom)/2);
+        const valid = style.writingMode === 'vertical-rl' &&
+            glyphs.length === [...el.textContent].filter(c => c.trim()).length &&
+            glyphs.every(g => g.width > 0 && g.height > 0 &&
+                g.left >= -1 && g.right <= innerWidth + 1 &&
+                g.top >= box.top - 2 && g.bottom <= box.bottom + 2) &&
+            gaps.every(g => g >= -1) && advances.every(a => a >= .95 * font);
+        return {text:el.textContent, font, family:style.fontFamily,
+                valid, gaps, advances, glyphs};
+    });
+}"""
+
 def japanese_guide_errors(browser, errors: list[str]) -> None:
     for width in (320, 360, 375, 390, 393, 430, 768, 820, 896, 897, 1024, 1280, 1440, 1920):
         for js in ((False, True) if width in (320, 390, 1440) else (True,)):
@@ -604,6 +676,24 @@ def japanese_guide_errors(browser, errors: list[str]) -> None:
             page.wait_for_url("**/papers/#japanese")
             heading = page.locator("#japanese-title")
             heading.wait_for(state="visible", timeout=5000)
+            # Wait for the ordinary preload/stylesheet-driven font request, not a forced font substitution.
+            page.wait_for_load_state("load", timeout=15000)
+            page.evaluate("document.fonts.ready")
+            index_report = page.evaluate(JA_INDEX_GEOMETRY)
+            if len(index_report) != 5 or not all(row["valid"] for row in index_report):
+                errors.append(f"Japanese guide {width}/{js}: index glyph overlap or clipping {index_report}")
+            if width in (390, 1440) and js:
+                page.locator("#japanese").screenshot(path=str(OUT / f"japanese-guide-{width}.png"))
+                session = context.new_cdp_session(page)
+                session.send("DOM.enable")
+                session.send("CSS.enable")
+                root = session.send("DOM.getDocument")["root"]["nodeId"]
+                for selector in ("#japanese .section-head>.label", "#japanese .record-row:nth-child(1)>div:first-child>.label", "#japanese .record-row:nth-child(2)>div:first-child>.label", "#japanese .record-row:nth-child(3)>div:first-child>.label", "#japanese .ja-evidence>h3"):
+                    node = session.send("DOM.querySelector", {"nodeId":root, "selector":selector})["nodeId"]
+                    fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId":node})["fonts"]
+                    print(f"Japanese index font {width}/{selector}: {fonts}", flush=True)
+                    if not fonts or any(not font["isCustomFont"] or font["familyName"] != "Noto Sans CJK JP Medium" for font in fonts):
+                        errors.append(f"Japanese guide {width}/{selector}: fallback glyphs {fonts}")
             if page.locator('#japanese[lang="ja"] .record-row').count() != 3:
                 errors.append(f"Japanese guide {width}/{js}: missing paper records")
             if page.evaluate("document.documentElement.scrollWidth > innerWidth"):

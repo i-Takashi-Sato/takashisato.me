@@ -104,7 +104,7 @@ class LiveAuditTests(unittest.TestCase):
                 legacy = (ROOT / "assets" / name).read_bytes()
                 self.assertEqual(sha256(legacy).hexdigest(), LEGACY_DIGESTS[name])
             else:
-                self.assertEqual(name, "research-metal-small.webp")
+                self.assertIn(name, ("research-metal-small.webp", "fonts/JaIndexSans-Medium.woff2"))
                 self.assertFalse((ROOT / "assets" / name).exists())
             current = asset_path(name)
             data = (ROOT / current).read_bytes()

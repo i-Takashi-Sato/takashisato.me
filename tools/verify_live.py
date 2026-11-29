@@ -35,6 +35,7 @@ ROUTES = {
     **{f"/assets/og/{name}.jpg": f"assets/og/{name}.jpg" for name in ("home", "papers", "part1", "part2", "part3", "about", "archive")},
     "/assets/fonts/TakashiNameSerif.fcd03174884134e07fedbe5c8f361d37015b9b7c942a3c960e3c9687dee8b17f.woff2": "assets/fonts/TakashiNameSerif.fcd03174884134e07fedbe5c8f361d37015b9b7c942a3c960e3c9687dee8b17f.woff2",
     "/assets/fonts/TakashiNameSerif-OFL.txt": "assets/fonts/TakashiNameSerif-OFL.txt",
+    "/assets/fonts/JaIndexSans-OFL.txt": "assets/fonts/JaIndexSans-OFL.txt",
     # Check the exact URLs used by newly generated HTML as well as the legacy aliases.
     **{"/" + asset_path(name): asset_path(name) for name in ASSET_NAMES},
     **{f"/{name}": name for name in (

@@ -1,3 +1,5 @@
+/* Exact vertical index repertoire: use the supplied OFL subset. */
+@font-face{font-family:"JaIndexSans";src:url(/assets/fonts/JaIndexSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0020,U+3068,U+306E,U+4E00,U+4E09,U+4E86,U+4E8C,U+5185,U+529B,U+56F2,U+5B9A,U+601D,U+610F,U+65E5,U+672C,U+6848,U+691C,U+6A29,U+6C7A,U+6CBB,U+7814,U+7A76,U+7B2C,U+7BC4,U+7D42,U+7D4C,U+7D71,U+80FD,U+8A3C,U+8A9E,U+8DEF,U+8FD4,U+9084,U+90E8,U+9650,U+FF0F}
 /* Editorial Identity — approved E design. Screen-only; preserve print and forced-colors contracts.
    Author's prose and titles: Newsreader. Navigation and records: Inter. Evidence: existing mono.
    This is a compiled source module, not an additional public stylesheet. */
@@ -8,7 +10,7 @@
   }
   html body[data-page=home] .identity-overline { display: none; }
   html body[data-page=home] .identity-art {
-    background: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),#141414 url("/assets/research-metal.webp") center/cover no-repeat;
+    background: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),#141414 var(--metal-full) center/cover no-repeat;
   }
   html body[data-page=about] .portrait-chamber {
     background-image: linear-gradient(110deg,rgba(18,18,18,.62),rgba(18,18,18,.48) 58%,rgba(18,18,18,.72)),url("/assets/author-paper.webp");
@@ -80,11 +82,45 @@
   }
   html body[data-tone^=part-] .button>span { line-height: 1; }
   @media (width < 900px) {
-    html body[data-page=home] .identity-art { background-image: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),url("/assets/research-metal-small.webp"); }
+    html body[data-page=home] .identity-art { background-image: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),var(--metal-small); }
   }
   @media (max-width: 760px) {
     html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.identity-actions,.paper-actions) { gap: 1.6rem; }
     html body[data-page=about] .portrait-signature { width: min(100%,11.5rem); justify-self: start; margin-top: 1.4rem; }
     html body[data-tone^=part-] .content section>p:not(.eyebrow,.caveat,.protocol-note) { font-size: 1.125rem; }
   }
+}
+
+/* C2 — equal-height bilingual identity; signature right on desktop, below on mobile.
+   C — vertical index, horizontal argument. Screen design only. */
+@media screen and (forced-colors:none){
+/* Intrinsic wrapping is the safety mechanism; the container query is optional.
+   Preserve the established author grid and signature geometry. */
+html body[data-page=about] .portrait-name{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:clamp(1rem,2.6vw,2.6rem);row-gap:1.1rem}
+html body[data-page=about] .portrait-name h1{flex:0 1 auto;min-width:min(180px,100%);max-width:100%;overflow-wrap:anywhere}
+html body[data-page=about] .portrait-name [lang=ja]{flex:none;max-width:100%;margin:0!important;writing-mode:vertical-rl;text-orientation:upright;font-size:calc(clamp(3.5rem,14vw,6.5rem)*.385)!important;line-height:1!important;letter-spacing:.27em!important;padding-top:calc(clamp(3.5rem,14vw,6.5rem)*.17);opacity:.92}
+@media(max-width:760px){
+html body[data-page=about] .portrait-grid{row-gap:1.4rem}
+html body[data-page=about] .portrait-name [lang=ja]{font-size:calc(clamp(3.5rem,14vw,6.5rem)*.335)!important;letter-spacing:.24em!important}
+html body[data-page=about] .portrait-signature{justify-self:start!important;width:min(12.5rem,58vw)!important;margin:0!important}
+}
+html body[data-page=about] .portrait-inner{container-type:inline-size;container-name:portrait;font-size:1rem}
+@container portrait (max-width:17.5em){
+html body[data-page=about] .portrait-name [lang=ja]{flex-basis:100%;writing-mode:horizontal-tb!important;padding-top:0!important;font-size:clamp(1.05rem,1.5vw,1.4rem)!important;letter-spacing:.42em!important;overflow-wrap:anywhere}
+}
+#japanese *:is(.section-head,.record-row,.ja-evidence){display:grid!important;grid-template-columns:clamp(2.2rem,4vw,3.4rem) minmax(0,1fr)!important;column-gap:clamp(1.4rem,3.5vw,3.5rem)!important;align-items:start!important}
+#japanese .section-head>.label,#japanese .record-row>div:first-child>.label,#japanese .ja-evidence>h3{writing-mode:vertical-rl;font-family:"JaIndexSans","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif!important;font-weight:500!important;text-orientation:mixed;margin:0!important;line-height:1.1!important;letter-spacing:.28em!important;font-size:.84rem!important;color:#575757!important;justify-self:center;border-left:1px solid rgba(20,20,20,.18);padding-left:.55rem}
+#japanese .record-row{grid-template-areas:"lab q" "lab body"}
+#japanese .record-row>div:first-child{display:contents}
+#japanese .record-row>div:first-child>.label{grid-area:lab;align-self:start}
+#japanese .record-row>div:first-child>h3{grid-area:q;margin:0 0 1.1rem!important;font-size:clamp(1.35rem,1.1rem + .8vw,1.85rem)!important;line-height:1.4!important;letter-spacing:.02em!important;font-weight:500!important}
+#japanese .record-row>div:last-child{grid-area:body}
+#japanese h3[data-break=phrase]>.ja-title-tail{display:block;width:max-content;max-width:100%}
+#japanese .record-row>div:last-child>p,#japanese .ja-evidence p,#japanese .section-head .section-intro{max-width:37em!important}
+@media(max-width:760px){
+#japanese *:is(.section-head,.record-row,.ja-evidence){grid-template-columns:1.6rem minmax(0,1fr)!important;column-gap:.9rem!important}
+#japanese .record-row>div:first-child>h3{font-size:clamp(1.15rem,6vw,1.35rem)!important}
+#japanese .section-head>.label,#japanese .record-row>div:first-child>.label,#japanese .ja-evidence>h3{font-size:.76rem!important;letter-spacing:.2em!important;padding-left:.4rem}
+html body *:is(.ja-evidence p,[lang=ja]>p,section[lang=ja] p){text-align:start!important;text-justify:auto!important}
+}
 }
