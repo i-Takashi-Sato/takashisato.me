@@ -99,26 +99,43 @@ def run(engine: str) -> int:
                     problems.append("main heading is not visible")
                 metrics = page.evaluate(MEASURE)
                 if name == "about" and mode != "print":
-                    identity = page.evaluate("""() => {
+                    measure_identity = """() => {
                       const nodes = [...document.querySelectorAll('.portrait-name h1,.portrait-name [lang=ja]')];
-                      return nodes.map(el => {
+                      const entries = nodes.map(el => {
                         const r = el.getBoundingClientRect(), range = document.createRange();
                         range.selectNodeContents(el);
-                        const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+                        const rects = [...range.getClientRects()].filter(t => t.width > 0 && t.height > 0);
                         return {text: el.textContent.trim(), writingMode: getComputedStyle(el).writingMode,
                           width: r.width, height: r.height, left: r.left, right: r.right,
-                          textFits: rects.length > 0 && rects.every(r => r.left >= -3 && r.right <= innerWidth + 3)};
+                          top: r.top, bottom: r.bottom,
+                          textFits: rects.length > 0 && rects.every(t =>
+                            t.left >= Math.max(-3, r.left - 3) && t.right <= Math.min(innerWidth + 3, r.right + 3))};
                       });
-                    }""")
-                    metrics["authorIdentity"] = identity
-                    metrics["identityContainer"] = page.evaluate("""() => {
-                      const c = document.querySelector('.portrait-inner'), style = getComputedStyle(c);
-                      return {rootFont: getComputedStyle(document.documentElement).fontSize, containerFont: style.fontSize, width: c.getBoundingClientRect().width, clientWidth: c.clientWidth, padding: [style.paddingLeft, style.paddingRight], type: style.containerType, name: style.containerName};
-                    }""")
-                    if len(identity) != 2 or any(row["width"] <= 0 or row["height"] <= 0 or row["left"] < -3 or row["right"] > width + 3 or not row["textFits"] for row in identity):
-                        problems.append("author identity text is clipped, outside viewport, or collapsed")
-                    if mode == "large-text" and (len(identity) != 2 or identity[1]["writingMode"] != "horizontal-tb"):
-                        problems.append("author identity does not fall back to horizontal Japanese at 200% text")
+                      const overlap = entries.length === 2 &&
+                        Math.min(entries[0].right, entries[1].right) > Math.max(entries[0].left, entries[1].left) &&
+                        Math.min(entries[0].bottom, entries[1].bottom) > Math.max(entries[0].top, entries[1].top);
+                      return {entries, overlap, scrollWidth: document.documentElement.scrollWidth};
+                    }"""
+                    def identity_safe(report):
+                        rows = report["entries"]
+                        return (len(rows) == 2 and not report["overlap"] and report["scrollWidth"] <= width + 3
+                                and all(row["width"] > 0 and row["height"] > 0 and row["left"] >= -3
+                                        and row["right"] <= width + 3 and row["textFits"] for row in rows))
+                    report = page.evaluate(measure_identity)
+                    identity = report["entries"]
+                    metrics["authorIdentity"] = report
+                    if not identity_safe(report):
+                        problems.append("author identity is clipped, collapsed, overlapping, or outside viewport")
+                    if mode == "large-text":
+                        # Disable the optional container query to test intrinsic reflow directly.
+                        override = page.add_style_tag(content=".portrait-inner{container-type:normal!important;container-name:none!important}")
+                        try:
+                            fallback = page.evaluate(measure_identity)
+                            metrics["authorIdentityWithoutContainer"] = fallback
+                            if not identity_safe(fallback):
+                                problems.append("author identity is unsafe without the optional container query")
+                        finally:
+                            override.evaluate("el => el.remove()")
                     if mode == "reflow" and (len(identity) != 2 or identity[1]["writingMode"] != "vertical-rl"):
                         problems.append("author identity not vertically composed at 320px default text")
                 if name == "papers" and mode not in ("print", "forced-colors"):
