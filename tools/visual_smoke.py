@@ -454,34 +454,47 @@ def material_interaction_errors(browser, errors: list[str]) -> None:
     small_response = page.request.get(BASE + asset_url("research-metal-small.webp"))
     if not small_response.ok or not small_response.body().startswith(b"RIFF"):
         errors.append("material interaction: responsive research metal unavailable")
-    # The three conceptual instruments respond independently without moving link targets.
-    for part, target, prop in (("1", "i:first-child", "scale"), ("2", "i:first-child", "translate"), ("3", "", "transform")):
-        page.goto(BASE + PAGES["home"], wait_until="networkidle")
-        node = page.locator(f'.identity-instruments [data-part="{part}"]')
-        glyph = node.locator(".map-glyph")
-        element = glyph.locator(target) if target else glyph
-        resting = element.evaluate(f"el => getComputedStyle(el).{prop}")
-        before = node.bounding_box()
-        node.hover()
-        page.wait_for_timeout(400)
-        active = element.evaluate(f"el => getComputedStyle(el).{prop}")
-        after = node.bounding_box()
-        if resting == active:
-            errors.append(f"instrument {part}: missing distinct hover response")
-        if not before or not after or any(abs(before[k] - after[k]) > 1 for k in ("x", "y", "width", "height")):
-            errors.append(f"instrument {part}: hover changed link geometry")
-        page.mouse.move(0, 0)
-        page.wait_for_timeout(400)
-        if element.evaluate(f"el => getComputedStyle(el).{prop}") != resting:
-            errors.append(f"instrument {part}: hover did not restore resting state")
-        page.emulate_media(reduced_motion="reduce")
-        reduced = element.evaluate(f"el => getComputedStyle(el).{prop}")
-        node.hover()
-        page.wait_for_timeout(100)
-        if element.evaluate(f"el => getComputedStyle(el).{prop}") != reduced:
-            errors.append(f"instrument {part}: movement under reduced motion")
-        page.mouse.move(0, 0)
-        page.emulate_media(reduced_motion="no-preference")
+    # Stillness by default: feedback belongs to the link, not the conceptual diagram.
+    snapshot = """el => [el, ...el.querySelectorAll('i')].map(node => {
+        const style = getComputedStyle(node);
+        return [style.scale, style.translate, style.transform, style.left];
+    })"""
+    for reduced_motion in ("no-preference", "reduce"):
+        page.emulate_media(reduced_motion=reduced_motion)
+        for name in ("home", "papers"):
+            for part in ("1", "2", "3"):
+                page.goto(BASE + PAGES[name], wait_until="networkidle")
+                node = page.locator(f'.research-map-node[data-part="{part}"]')
+                node.scroll_into_view_if_needed()
+                page.mouse.move(0, 0)
+                page.wait_for_timeout(400)
+                glyph = node.locator(".map-glyph")
+                resting = glyph.evaluate(snapshot)
+                before = node.bounding_box()
+                node.hover()
+                for delay in (0, 80, 320):
+                    if delay:
+                        page.wait_for_timeout(delay)
+                    if glyph.evaluate(snapshot) != resting:
+                        errors.append(f"{name} instrument {part}/{reduced_motion}: diagram changed on hover")
+                after = node.bounding_box()
+                if not before or not after or any(abs(before[k] - after[k]) > 1 for k in ("x", "y", "width", "height")):
+                    errors.append(f"{name} instrument {part}: hover changed link geometry")
+                if node.locator("b").evaluate("el => getComputedStyle(el).textDecorationLine") != "underline":
+                    errors.append(f"{name} instrument {part}: missing hover acknowledgement")
+                page.mouse.move(0, 0)
+                page.wait_for_timeout(400)
+                if glyph.evaluate(snapshot) != resting:
+                    errors.append(f"{name} instrument {part}: diagram changed after hover")
+                # Simulate keyboard modality before focusing the link.
+                page.keyboard.press("Tab")
+                node.focus()
+                if not node.evaluate("el => el.matches(':focus-visible')"):
+                    errors.append(f"{name} instrument {part}: keyboard focus not visible")
+                if glyph.evaluate(snapshot) != resting:
+                    errors.append(f"{name} instrument {part}: diagram changed on keyboard focus")
+                node.evaluate("el => el.blur()")
+    page.emulate_media(reduced_motion="no-preference")
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(BASE + PAGES["home"], wait_until="networkidle")
     if asset_url("research-metal-small.webp") not in page.locator(".identity-art").evaluate("el => getComputedStyle(el).backgroundImage"):

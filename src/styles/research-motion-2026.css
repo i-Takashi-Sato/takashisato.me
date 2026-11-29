@@ -105,13 +105,6 @@ body[data-page=home] a.sequence-row:is(:hover,:focus-visible),body[data-page=pap
 @media(prefers-reduced-motion:no-preference) and (forced-colors:none) and (hover:hover) and (pointer:fine){
 .button>span,.portrait-identifiers dd a>span{display:inline-block;transition:transform var(--settle) var(--gesture)}
 .button:is(:hover,:focus-visible)>span,.portrait-identifiers a:is(:hover,:focus-visible)>span{transform:translate(2px,-2px)}
-/* Conceptual feedback only: routing, drift and closure. Never a computed result. */
-.map-glyph i,.map-glyph{transition:scale .32s var(--gesture),translate .32s var(--gesture),transform .32s var(--gesture)}
-[data-part="1"]:is(:hover,:focus-visible) .map-glyph i:first-child{scale:1 1.18}
-[data-part="1"]:is(:hover,:focus-visible) .map-glyph i:nth-child(2){scale:1.12 1}
-[data-part="2"]:is(:hover,:focus-visible) .map-glyph i:first-child{translate:4px 0}
-[data-part="2"]:is(:hover,:focus-visible) .map-glyph i:nth-child(2){translate:-3px 0}
-[data-part="3"]:is(:hover,:focus-visible) .map-glyph{transform:scale(.94)}
 }
 ::view-transition-old(root),::view-transition-new(root){animation-duration:240ms;animation-timing-function:var(--gesture)}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*){animation-duration:.01ms!important}}
