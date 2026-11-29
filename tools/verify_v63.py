@@ -368,6 +368,13 @@ def audit_content(errors: list[str]) -> None:
             fail(errors, f"{rel}: bilingual identity title missing")
     if f'<link rel="preload" href="{asset_url("author-paper.webp")}" as="image" type="image/webp" fetchpriority="high">' not in about or asset_url("author-paper.webp") in home:
         fail(errors, "author-only material preload contract violated")
+    research_preload = f'<link rel="preload" href="{asset_url("research-metal.webp")}" as="image" type="image/webp" fetchpriority="high">'
+    for rel in ("index.html", "papers/part1.html", "papers/part2.html", "papers/part3.html"):
+        if (ROOT / rel).read_text(encoding="utf-8").count(research_preload) != 1:
+            fail(errors, f"{rel}: missing unique research-material preload")
+    for rel in ("about.html", "papers/index.html", "publications/index.html", "privacy.html", "security.html", "colophon.html", "404.html", "demo/index.html", "demo/altrion-part1.html", "demo/altrion-part2.html"):
+        if research_preload in (ROOT / rel).read_text(encoding="utf-8"):
+            fail(errors, f"{rel}: unexpected research-material preload")
     newsreader_preload = f'<link rel="preload" href="{asset_url("fonts/Newsreader-Variable.woff2")}" as="font" type="font/woff2" crossorigin>'
     if newsreader_preload not in about or newsreader_preload in home:
         fail(errors, "author-only editorial font preload contract violated")
