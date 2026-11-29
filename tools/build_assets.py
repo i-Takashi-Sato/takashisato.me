@@ -20,6 +20,7 @@ STYLE_SOURCES = (
     ROOT / "src/styles/performance.css",
     ROOT / "src/styles/identity-2026.css",
     ROOT / "src/styles/research-motion-2026.css",
+    ROOT / "src/styles/editorial-identity.css",
 )
 
 SCRIPT_SOURCES = (
