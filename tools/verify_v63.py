@@ -366,11 +366,30 @@ def audit_content(errors: list[str]) -> None:
     for rel, html in [("index.html", home), ("about.html", about)]:
         if "<title>Takashi Sato (佐藤貴士) — " not in html:
             fail(errors, f"{rel}: bilingual identity title missing")
-    if '<link rel="preload" href="/assets/author-paper.webp" as="image" type="image/webp" fetchpriority="high">' not in about or "/assets/author-paper.webp" in home:
+    if f'<link rel="preload" href="{asset_url("author-paper.webp")}" as="image" type="image/webp" fetchpriority="high">' not in about or asset_url("author-paper.webp") in home:
         fail(errors, "author-only material preload contract violated")
+    small_preload = f'<link rel="preload" href="{asset_url("research-metal-small.webp")}" as="image" type="image/webp" fetchpriority="high">'
+    home_large = f'<link rel="preload" href="{asset_url("research-metal.webp")}" as="image" type="image/webp" fetchpriority="high" media="(min-width:900px)">'
+    home_small = f'<link rel="preload" href="{asset_url("research-metal-small.webp")}" as="image" type="image/webp" fetchpriority="high" media="(width &lt; 900px)">'
+    if home.count(home_large) != 1 or home.count(home_small) != 1:
+        fail(errors, "home responsive research-material preload contract violated")
+    paper_routes = ("papers/part1.html", "papers/part2.html", "papers/part3.html")
+    for rel in paper_routes:
+        html = (ROOT / rel).read_text(encoding="utf-8")
+        if html.count(small_preload) != 1 or asset_url("research-metal.webp") in html:
+            fail(errors, f"{rel}: wrong research-material preload")
+    other_routes = ("privacy.html", "security.html", "colophon.html", "404.html", "demo/index.html", "demo/altrion-part1.html", "demo/altrion-part2.html")
+    for rel in ("about.html", "papers/index.html", "publications/index.html") + other_routes:
+        html = (ROOT / rel).read_text(encoding="utf-8")
+        if asset_url("research-metal.webp") in html or asset_url("research-metal-small.webp") in html:
+            fail(errors, f"{rel}: unexpected research-material preload")
     newsreader_preload = f'<link rel="preload" href="{asset_url("fonts/Newsreader-Variable.woff2")}" as="font" type="font/woff2" crossorigin>'
-    if newsreader_preload not in about or newsreader_preload in home:
-        fail(errors, "author-only editorial font preload contract violated")
+    for rel in ("index.html", "about.html", "papers/index.html", "publications/index.html") + paper_routes:
+        if (ROOT / rel).read_text(encoding="utf-8").count(newsreader_preload) != 1:
+            fail(errors, f"{rel}: editorial font preload missing")
+    for rel in other_routes:
+        if newsreader_preload in (ROOT / rel).read_text(encoding="utf-8"):
+            fail(errors, f"{rel}: unexpected editorial font preload")
     name_preload = f'<link rel="preload" href="/{NAME_FONT_PATH}" as="font" type="font/woff2" crossorigin>'
     for rel in ("index.html", "about.html"):
         if (ROOT / rel).read_text(encoding="utf-8").count(name_preload) != 1:
@@ -491,9 +510,10 @@ def audit_assets(errors: list[str]) -> None:
     limits = {"site.css": 100_000, "site.js": 20_000,
               "fonts/InterVariable.woff2": 100_000,
               "fonts/Newsreader-Variable.woff2": 150_000,
-              "fonts/MeaCulpa.woff2": 50_000}
+              "fonts/MeaCulpa.woff2": 50_000,
+              "author-paper.webp": 100_000, "research-metal.webp": 80_000, "research-metal-small.webp": 25_000}
     for name in actual_assets - expected_assets:
-        match = re.fullmatch(r"(.+)\.([0-9a-f]{64})\.(css|js|woff2|jpg)", name)
+        match = re.fullmatch(r"(.+)\.([0-9a-f]{64})\.(css|js|woff2|jpg|webp)", name)
         if not match:
             continue
         legacy_name = f"{match[1]}.{match[3]}"
@@ -519,6 +539,12 @@ def audit_assets(errors: list[str]) -> None:
             fail(errors, "research metal texture violates the local asset budget")
     if hashlib.sha256(metal.read_bytes()).hexdigest() != "991c61263406b977f10b94dad4481afdde30f929028f33245e1c4349aed9c22c":
         fail(errors, "research metal texture digest mismatch")
+    # Current E materials are separate immutable assets; the old aliases remain intact.
+    for name, dimensions, budget in (("author-paper.webp", (2576, 1717), 100_000), ("research-metal.webp", (2576, 1511), 80_000), ("research-metal-small.webp", (1400, 821), 25_000)):
+        current = ROOT / asset_path(name)
+        with Image.open(current) as image:
+            if image.format != "WEBP" or image.size != dimensions or current.stat().st_size > budget or image.getexif():
+                fail(errors, f"editorial material contract violated: {name}")
     css = (ROOT / runtime_path("site.css")).read_text(encoding="utf-8")
     js = (ROOT / runtime_path("site.js")).read_text(encoding="utf-8")
     if css.count("{") != css.count("}"):

@@ -8,9 +8,15 @@ is still reviewed editorially from the uploaded artifacts.
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.archive.runtime_assets import asset_url
 
 BASE = os.environ.get("VISUAL_BASE_URL", "http://127.0.0.1:4173")
 OUT = Path(os.environ.get("VISUAL_OUT", "artifacts/visual-smoke"))
@@ -440,21 +446,29 @@ def material_interaction_errors(browser, errors: list[str]) -> None:
     if float(sibling.evaluate("el => getComputedStyle(el).opacity")) < .99:
         errors.append("material interaction: hover dims another paper")
     plate = page.locator(".identity-art")
-    if "research-metal.webp" not in plate.evaluate("el => getComputedStyle(el).backgroundImage"):
+    if asset_url("research-metal.webp") not in plate.evaluate("el => getComputedStyle(el).backgroundImage"):
         errors.append("material interaction: research metal missing on home plate")
-    response = page.request.get(BASE + "/assets/research-metal.webp")
+    response = page.request.get(BASE + asset_url("research-metal.webp"))
     if not response.ok or not response.body().startswith(b"RIFF"):
         errors.append("material interaction: research metal unavailable")
+    small_response = page.request.get(BASE + asset_url("research-metal-small.webp"))
+    if not small_response.ok or not small_response.body().startswith(b"RIFF"):
+        errors.append("material interaction: responsive research metal unavailable")
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(BASE + PAGES["home"], wait_until="networkidle")
+    if asset_url("research-metal-small.webp") not in page.locator(".identity-art").evaluate("el => getComputedStyle(el).backgroundImage"):
+        errors.append("material interaction: mobile home uses wrong texture")
+    page.set_viewport_size({"width": 1440, "height": 900})
     for name, selector in (("home", ".identity-instruments .map-glyph"), ("papers", ".map-glyph"), ("part1", ".paper-apparatus"), ("part2", ".paper-apparatus"), ("part3", ".paper-apparatus")):
         page.goto(BASE + PAGES[name], wait_until="networkidle")
         for element in page.locator(selector).all():
-            if "research-metal.webp" not in element.evaluate("el => getComputedStyle(el).backgroundImage"):
+            if asset_url("research-metal-small.webp") not in element.evaluate("el => getComputedStyle(el).backgroundImage"):
                 errors.append(f"material interaction: {name} plate missing research metal")
     page.goto(BASE + PAGES["about"], wait_until="networkidle")
     paper = page.locator(".portrait-chamber")
-    if "author-paper.webp" not in paper.evaluate("el => getComputedStyle(el).backgroundImage"):
+    if asset_url("author-paper.webp") not in paper.evaluate("el => getComputedStyle(el).backgroundImage"):
         errors.append("material interaction: author texture missing")
-    response = page.request.get(BASE + "/assets/author-paper.webp")
+    response = page.request.get(BASE + asset_url("author-paper.webp"))
     if not response.ok or not response.body().startswith(b"RIFF"):
         errors.append("material interaction: author texture unavailable")
     link = page.locator(".portrait-identifiers dd a").first

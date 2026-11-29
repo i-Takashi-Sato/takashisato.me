@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.archive.model import PAPERS_BY_SLUG, VERSION
-from src.archive.runtime_assets import publish_assets
+from src.archive.runtime_assets import asset_path, publish_assets
 
 OUT = ROOT / "assets" / "og"
 W, H = 1200, 630
@@ -139,7 +139,7 @@ def svg_mark(*, tile: bool, dark: bool = False, adaptive: bool = False) -> str:
 
 
 def material(name: str, size: tuple[int, int], strength: float = .55) -> Image.Image:
-    source = Image.open(ROOT / "assets" / name).convert("RGB")
+    source = Image.open(ROOT / asset_path(name)).convert("RGB")
     source = ImageOps.fit(source, size, method=Image.Resampling.LANCZOS)
     return Image.blend(Image.new("RGB", size, INK), source, strength)
 

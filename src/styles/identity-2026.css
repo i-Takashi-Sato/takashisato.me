@@ -97,15 +97,15 @@ body[data-page] .sequence-row:hover .sequence-title {color:var(--signal);transfo
 .boundary h2 {font-family:var(--display);font-weight:520;letter-spacing:-.045em}
 .boundary p {color:var(--ink-soft)}
 /* Catalogue, long-form article, and authorship inherit the same publishing language. */
-.page-hero,.paper-hero,.author-hero {background:var(--paper);color:var(--ink);border-color:var(--line)}
-.page-hero h1,.paper-hero h1,.author-name h1 {font-family:var(--display);font-weight:520;letter-spacing:-.055em;line-height:1.04;color:var(--ink);text-shadow:none}
+.page-hero,.paper-hero{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.page-hero h1,.paper-hero h1{font-family:var(--display);font-weight:520;letter-spacing:-.055em;line-height:1.04;color:var(--ink);text-shadow:none}
 .page-hero h1 {font-size:clamp(3rem,5.7vw,6.8rem)}
 .paper-hero h1 {max-width:19ch;font-size:clamp(2.65rem,4.8vw,6rem)}
-.author-name h1 {font-size:clamp(3.8rem,7vw,8.8rem)}
-.author-name h1::after {display:none!important}
-.paper-subtitle,.paper-meta,.author-thesis {color:var(--ink-soft)}
+
+
+.paper-subtitle,.paper-meta{color:var(--ink-soft)}
 .paper-apparatus {filter:grayscale(1)}
-.page-hero::before,.page-hero::after,.paper-hero::before,.author-hero::before {opacity:.12}
+.page-hero::before,.page-hero::after,.paper-hero::before{opacity:.12}
 .breadcrumbs a,.breadcrumbs span {color:var(--ink-faint);font-size:.82rem}
 .paper-layout {align-items:start}
 .toc {border-color:var(--line)}
@@ -116,8 +116,8 @@ body[data-page] .sequence-row:hover .sequence-title {color:var(--signal);transfo
 .content h2,.content h3 {color:var(--ink);font-family:var(--display);font-weight:570;letter-spacing:-.035em;line-height:1.19}
 .content h2 {font-size:clamp(1.85rem,2.7vw,3.2rem)}
 .content h3 {font-size:clamp(1.3rem,1.65vw,2rem)}
-.content p,.content li,.author-copy p {color:var(--ink-soft)}
-.content .lead,.author-copy .lead {color:var(--ink)}
+.content p,.content li{color:var(--ink-soft)}
+.content .lead{color:var(--ink)}
 .content *:is(code,pre,kbd,samp) {color:var(--ink);font-variant-ligatures:none}
 .content pre {background:var(--paper-raised);border:1px solid var(--line);overflow:auto}
 .content *:is(table,th,td) {border-color:var(--line);color:var(--ink)}
@@ -126,15 +126,15 @@ body[data-page] .sequence-row:hover .sequence-title {color:var(--signal);transfo
 .content *:is(button,input,select) {color:var(--ink)}
 .content *:is(input,select) {background:var(--paper-raised);border-color:var(--line-strong)}
 .content *:is(.diagram,.instrument,.verification,.record-list,.citation,.callout,.paper-probe,.state-card) {border-color:var(--line);color:var(--ink)}
-.record-row,.record-list div,.author-facts div {border-color:var(--line)}
+.record-row,.record-list div{border-color:var(--line)}
 .research-map {border-color:var(--line);background:var(--paper-raised)}
 .research-map-node {background:transparent;color:var(--ink);border-color:var(--line)}
 .research-map-node:hover {background:var(--paper-raised)}
 .research-map-node b,.research-map-node small {color:var(--ink)}
 .research-map-node .map-glyph {filter:grayscale(1)}
-.author-rail {border-color:var(--line)}
-.author-copy section {border-color:var(--line)}
-.author-links a {color:var(--ink);border-color:var(--line)}
+
+
+
 /* Existing footer remains a dark material: a clear end-state, not an animation. */
 .site-footer {background:#141414;color:#F5F5F4;border-color:#141414}
 .site-footer .footer-wordmark {color:#F5F5F4!important;font-family:var(--sans);font-style:normal;font-size:clamp(3rem,6.5vw,7.5rem);font-weight:470;letter-spacing:-.065em;line-height:1.04;text-shadow:none;transform:none}
@@ -168,7 +168,7 @@ body[data-page] .sequence-row:hover .sequence-title {color:var(--signal);transfo
  body[data-page] .sequence-row > div,body[data-page] .sequence-function {grid-column:1}
  body[data-page] .sequence-title {font-size:clamp(1.9rem,7vw,3rem)}
  .page-hero h1,.paper-hero h1 {font-size:clamp(2.45rem,9vw,4.25rem)}
- .author-name h1 {font-size:clamp(2.8rem,11vw,5rem)}
+ 
 }
 @media (prefers-reduced-motion:reduce) {
  *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -204,17 +204,10 @@ body[data-tone="part-1"],body[data-tone="part-2"],body[data-tone="part-3"]{
 background:var(--paper);color:var(--ink)
 }
 /* Decorative dark hero overlays and masked signature are not part of this identity. */
-.page-hero::before,.page-hero::after,.paper-hero::before,.paper-hero::after,
-.author-hero::before,.author-hero::after,.site-footer::after{display:none!important;content:none!important}
-body[data-page="about"] .author-name h1{
-position:static;width:auto;max-width:100%;height:auto;font-size:clamp(3.8rem,7vw,8.8rem);
-line-height:1.04;color:var(--ink);transform:none;white-space:normal;margin:0;overflow-wrap:anywhere;
-}
-body[data-page="about"] .author-name h1 span{
-position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none;
-color:inherit;font:inherit;white-space:normal;display:inline;
-}
-body[data-page="about"] .author-name h1::after{display:none!important}
+.page-hero::before,.page-hero::after,.paper-hero::before,.paper-hero::after,.site-footer::after{display:none!important;content:none!important}
+
+
+
 /* The source panels remain readable on a light reading surface.
    Interactive state buttons keep a dark fill, but their labels retain contrast. */
 body[data-tone] .content *:is(

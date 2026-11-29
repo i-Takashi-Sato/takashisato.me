@@ -100,13 +100,18 @@ class LiveAuditTests(unittest.TestCase):
 
     def test_runtime_routes_match_content(self):
         for name in ASSET_NAMES:
-            legacy = (ROOT / "assets" / name).read_bytes()
-            self.assertEqual(sha256(legacy).hexdigest(), LEGACY_DIGESTS[name])
+            if name in LEGACY_DIGESTS:
+                legacy = (ROOT / "assets" / name).read_bytes()
+                self.assertEqual(sha256(legacy).hexdigest(), LEGACY_DIGESTS[name])
+            else:
+                self.assertEqual(name, "research-metal-small.webp")
+                self.assertFalse((ROOT / "assets" / name).exists())
             current = asset_path(name)
             data = (ROOT / current).read_bytes()
             self.assertEqual(current, fingerprint_path(name, data))
             self.assertEqual(ROUTES["/" + current], current)
-            self.assertEqual(ROUTES["/assets/" + name], "assets/" + name)
+            if name in LEGACY_DIGESTS:
+                self.assertEqual(ROUTES["/assets/" + name], "assets/" + name)
 
     def test_no_new_html_references_legacy_assets(self):
         for path in set(ROUTES.values()):
