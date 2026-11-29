@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from visual_smoke import BASE, PAGES
+from visual_smoke import BASE, PAGES, JA_INDEX_GEOMETRY
 
 OUT = Path("artifacts/visual-smoke/resilience")
 CASES = (
@@ -156,6 +156,10 @@ def run(engine: str) -> int:
                         leftAligned: [...document.querySelectorAll('#japanese p:not(.label)')].every(el => ['start','left'].includes(getComputedStyle(el).textAlign))};
                     }""")
                     metrics["japaneseTypography"] = typography
+                    index_report = page.evaluate(JA_INDEX_GEOMETRY)
+                    metrics["japaneseIndexGeometry"] = index_report
+                    if mode != "font-unavailable" and (len(index_report) != 5 or not all(row["valid"] for row in index_report)):
+                        problems.append("Japanese index glyph overlap or clipping")
                     if typography["count"] < 5 or not typography["vertical"] or not typography["horizontal"]:
                         problems.append("Japanese index/argument writing-mode contract violated")
                     if width <= 760 and not typography["leftAligned"]:

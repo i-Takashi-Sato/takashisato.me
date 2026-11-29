@@ -81,6 +81,11 @@ def head(
         if not robots.startswith("noindex") and (path in ("/", "/papers/", "/publications/", "/about.html") or paper is not None) else ""
     )
 
+    ja_index_preload = (
+        f'\n          <link rel="preload" href="{asset_url("fonts/JaIndexSans-Medium.woff2")}" as="font" type="font/woff2" crossorigin>'
+        if path == "/papers/" else ""
+    )
+
     research_material_preload = ""
     if path == "/":
         research_material_preload = (
@@ -144,7 +149,7 @@ def head(
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
           <link rel="alternate icon" href="/favicon.ico">
           <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-          <link rel="preload" href="{asset_url("fonts/InterVariable.woff2")}" as="font" type="font/woff2" crossorigin>{author_material_preload}{newsreader_preload}{research_material_preload}{name_preload}
+          <link rel="preload" href="{asset_url("fonts/InterVariable.woff2")}" as="font" type="font/woff2" crossorigin>{author_material_preload}{newsreader_preload}{ja_index_preload}{research_material_preload}{name_preload}
           <meta property="og:type" content="{og_type}">
           <meta property="og:locale" content="en_US">
           <meta property="og:site_name" content="{SITE_NAME}">

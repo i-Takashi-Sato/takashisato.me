@@ -390,6 +390,11 @@ def audit_content(errors: list[str]) -> None:
     for rel in other_routes:
         if newsreader_preload in (ROOT / rel).read_text(encoding="utf-8"):
             fail(errors, f"{rel}: unexpected editorial font preload")
+    ja_index_preload = f'<link rel="preload" href="{asset_url("fonts/JaIndexSans-Medium.woff2")}" as="font" type="font/woff2" crossorigin>'
+    for rel in ("index.html", "about.html", "papers/index.html", "publications/index.html") + paper_routes + other_routes:
+        html = (ROOT / rel).read_text(encoding="utf-8")
+        if html.count(ja_index_preload) != (1 if rel == "papers/index.html" else 0):
+            fail(errors, f"{rel}: Japanese index font preload contract violated")
     name_preload = f'<link rel="preload" href="/{NAME_FONT_PATH}" as="font" type="font/woff2" crossorigin>'
     for rel in ("index.html", "about.html"):
         if (ROOT / rel).read_text(encoding="utf-8").count(name_preload) != 1:
@@ -478,6 +483,7 @@ def audit_assets(errors: list[str]) -> None:
         "fonts/MeaCulpa.woff2",
         "fonts/MeaCulpa-OFL.txt",
         "fonts/TakashiNameSerif-OFL.txt",
+        "fonts/JaIndexSans-OFL.txt",
         NAME_FONT_PATH.removeprefix("assets/"),
         "og/home.jpg",
         "og/archive.jpg",
@@ -511,6 +517,7 @@ def audit_assets(errors: list[str]) -> None:
               "fonts/InterVariable.woff2": 100_000,
               "fonts/Newsreader-Variable.woff2": 150_000,
               "fonts/MeaCulpa.woff2": 50_000,
+              "fonts/JaIndexSans-Medium.woff2": 12_000,
               "author-paper.webp": 100_000, "research-metal.webp": 80_000, "research-metal-small.webp": 25_000}
     for name in actual_assets - expected_assets:
         match = re.fullmatch(r"(.+)\.([0-9a-f]{64})\.(css|js|woff2|jpg|webp)", name)
@@ -572,6 +579,7 @@ def audit_assets(errors: list[str]) -> None:
         "Inter": (ROOT / asset_path("fonts/InterVariable.woff2"), 100_000),
         "Newsreader": (ROOT / asset_path("fonts/Newsreader-Variable.woff2"), 150_000),
         "MeaCulpa": (ROOT / asset_path("fonts/MeaCulpa.woff2"), 50_000),
+        "JaIndexSans": (ROOT / asset_path("fonts/JaIndexSans-Medium.woff2"), 12_000),
     }
     for family, (font_path, size_limit) in fonts.items():
         if not font_path.read_bytes().startswith(b"wOF2"):
@@ -583,6 +591,17 @@ def audit_assets(errors: list[str]) -> None:
             fail(errors, f"{family} license record is missing or invalid")
         if font_path.name not in css:
             fail(errors, f"production stylesheet does not declare {family}")
+
+    ja_index_font = ROOT / asset_path("fonts/JaIndexSans-Medium.woff2")
+    with TTFont(ja_index_font) as subset_font:
+        if set(subset_font.getBestCmap()) != {ord(c) for c in " との一三了二内力囲定思意日本案検権決治研究第範終経統能証語路返還部限／"}:
+            fail(errors, "Japanese index font repertoire mismatch")
+        if not {"vhea", "vmtx", "GSUB", "VORG"}.issubset(subset_font.keys()):
+            fail(errors, "Japanese index font lacks vertical metrics or glyph substitution")
+        elif "vert" not in {record.FeatureTag for record in subset_font["GSUB"].table.FeatureList.FeatureRecord}:
+            fail(errors, "Japanese index font lacks the vert feature")
+    if hashlib.sha256(ja_index_font.read_bytes()).hexdigest() != "fa50f643de3c72fca60393ccebb1e783f9cb1e3d06e37c6a0f8106d6b73f52ca":
+        fail(errors, "Japanese index font differs from the supplied verified subset")
 
     name_font = ROOT / NAME_FONT_PATH
     try:

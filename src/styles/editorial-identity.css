@@ -1,3 +1,5 @@
+/* Exact vertical index repertoire: use the supplied OFL subset. */
+@font-face{font-family:"JaIndexSans";src:url(/assets/fonts/JaIndexSans-Medium.woff2) format("woff2");font-weight:500;font-display:optional;unicode-range:U+0020,U+3068,U+306E,U+4E00,U+4E09,U+4E86,U+4E8C,U+5185,U+529B,U+56F2,U+5B9A,U+601D,U+610F,U+65E5,U+672C,U+6848,U+691C,U+6A29,U+6C7A,U+6CBB,U+7814,U+7A76,U+7B2C,U+7BC4,U+7D42,U+7D4C,U+7D71,U+80FD,U+8A3C,U+8A9E,U+8DEF,U+8FD4,U+9084,U+90E8,U+9650,U+FF0F}
 /* Editorial Identity — approved E design. Screen-only; preserve print and forced-colors contracts.
    Author's prose and titles: Newsreader. Navigation and records: Inter. Evidence: existing mono.
    This is a compiled source module, not an additional public stylesheet. */
@@ -107,7 +109,7 @@ html body[data-page=about] .portrait-inner{container-type:inline-size;container-
 html body[data-page=about] .portrait-name [lang=ja]{flex-basis:100%;writing-mode:horizontal-tb!important;padding-top:0!important;font-size:clamp(1.05rem,1.5vw,1.4rem)!important;letter-spacing:.42em!important;overflow-wrap:anywhere}
 }
 #japanese *:is(.section-head,.record-row,.ja-evidence){display:grid!important;grid-template-columns:clamp(2.2rem,4vw,3.4rem) minmax(0,1fr)!important;column-gap:clamp(1.4rem,3.5vw,3.5rem)!important;align-items:start!important}
-#japanese .section-head>.label,#japanese .record-row>div:first-child>.label,#japanese .ja-evidence>h3{writing-mode:vertical-rl;text-orientation:mixed;margin:0!important;line-height:1.1!important;letter-spacing:.28em!important;font-size:.84rem!important;color:#575757!important;justify-self:center;border-left:1px solid rgba(20,20,20,.18);padding-left:.55rem}
+#japanese .section-head>.label,#japanese .record-row>div:first-child>.label,#japanese .ja-evidence>h3{writing-mode:vertical-rl;font-family:"JaIndexSans","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif!important;font-weight:500!important;text-orientation:mixed;margin:0!important;line-height:1.1!important;letter-spacing:.28em!important;font-size:.84rem!important;color:#575757!important;justify-self:center;border-left:1px solid rgba(20,20,20,.18);padding-left:.55rem}
 #japanese .record-row{grid-template-areas:"lab q" "lab body"}
 #japanese .record-row>div:first-child{display:contents}
 #japanese .record-row>div:first-child>.label{grid-area:lab;align-self:start}
@@ -115,7 +117,6 @@ html body[data-page=about] .portrait-name [lang=ja]{flex-basis:100%;writing-mode
 #japanese .record-row>div:last-child{grid-area:body}
 #japanese h3[data-break=phrase]>.ja-title-tail{display:block;width:max-content;max-width:100%}
 #japanese .record-row>div:last-child>p,#japanese .ja-evidence p,#japanese .section-head .section-intro{max-width:37em!important}
-#japanese .ja-evidence>h3{font-weight:500!important;font-family:var(--apparatus,"Inter Variable"),"Hiragino Sans","Noto Sans CJK JP",sans-serif!important}
 @media(max-width:760px){
 #japanese *:is(.section-head,.record-row,.ja-evidence){grid-template-columns:1.6rem minmax(0,1fr)!important;column-gap:.9rem!important}
 #japanese .record-row>div:first-child>h3{font-size:clamp(1.15rem,6vw,1.35rem)!important}
