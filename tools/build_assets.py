@@ -151,14 +151,6 @@ def editorial_font_payloads() -> dict[str, bytes]:
     if len(data) >= len(payloads[name]):
         raise ValueError("Newsreader subset did not reduce transfer size")
     payloads[name] = data
-    # Staging-only diagnostic: recover the deterministic public font bytes from CI.
-    from base64 import b64encode
-    print(f"EDITORIAL_FONT_SIZE {len(data)} AXES {axes}")
-    print("EDITORIAL_FONT_BEGIN")
-    encoded = b64encode(data).decode("ascii")
-    for i in range(0, len(encoded), 240):
-        print(encoded[i:i + 240])
-    print("EDITORIAL_FONT_END")
     return payloads
 
 
