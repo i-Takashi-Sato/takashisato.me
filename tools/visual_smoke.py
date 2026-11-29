@@ -676,6 +676,8 @@ def japanese_guide_errors(browser, errors: list[str]) -> None:
             page.wait_for_url("**/papers/#japanese")
             heading = page.locator("#japanese-title")
             heading.wait_for(state="visible", timeout=5000)
+            # Wait for the ordinary preload/stylesheet-driven font request, not a forced font substitution.
+            page.wait_for_load_state("load", timeout=15000)
             page.evaluate("document.fonts.ready")
             index_report = page.evaluate(JA_INDEX_GEOMETRY)
             if len(index_report) != 5 or not all(row["valid"] for row in index_report):

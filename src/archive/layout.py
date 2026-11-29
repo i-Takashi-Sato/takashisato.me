@@ -83,7 +83,7 @@ def head(
 
     ja_index_preload = (
         f'\n          <link rel="preload" href="{asset_url("fonts/JaIndexSans-Medium.woff2")}" as="font" type="font/woff2" crossorigin>'
-        if path == "/papers/" else ""
+        if path == "/papers/" and not robots.startswith("noindex") else ""
     )
 
     research_material_preload = ""

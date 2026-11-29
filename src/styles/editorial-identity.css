@@ -1,5 +1,5 @@
 /* Exact vertical index repertoire: use the supplied OFL subset. */
-@font-face{font-family:"JaIndexSans";src:url(/assets/fonts/JaIndexSans-Medium.woff2) format("woff2");font-weight:500;font-display:optional;unicode-range:U+0020,U+3068,U+306E,U+4E00,U+4E09,U+4E86,U+4E8C,U+5185,U+529B,U+56F2,U+5B9A,U+601D,U+610F,U+65E5,U+672C,U+6848,U+691C,U+6A29,U+6C7A,U+6CBB,U+7814,U+7A76,U+7B2C,U+7BC4,U+7D42,U+7D4C,U+7D71,U+80FD,U+8A3C,U+8A9E,U+8DEF,U+8FD4,U+9084,U+90E8,U+9650,U+FF0F}
+@font-face{font-family:"JaIndexSans";src:url(/assets/fonts/JaIndexSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0020,U+3068,U+306E,U+4E00,U+4E09,U+4E86,U+4E8C,U+5185,U+529B,U+56F2,U+5B9A,U+601D,U+610F,U+65E5,U+672C,U+6848,U+691C,U+6A29,U+6C7A,U+6CBB,U+7814,U+7A76,U+7B2C,U+7BC4,U+7D42,U+7D4C,U+7D71,U+80FD,U+8A3C,U+8A9E,U+8DEF,U+8FD4,U+9084,U+90E8,U+9650,U+FF0F}
 /* Editorial Identity — approved E design. Screen-only; preserve print and forced-colors contracts.
    Author's prose and titles: Newsreader. Navigation and records: Inter. Evidence: existing mono.
    This is a compiled source module, not an additional public stylesheet. */
