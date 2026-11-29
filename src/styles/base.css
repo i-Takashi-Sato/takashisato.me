@@ -380,7 +380,7 @@ a.sequence-row:hover::after { transform: translate(.2rem, -.2rem); }
 .profile-aside p { color: var(--ink-soft); }
 .profile-copy .lead { margin-top: 0; font-family: var(--display); font-size: clamp(1.7rem, 2.25vw, 2.4rem); font-weight: 350; letter-spacing: -.025em; line-height: 1.34; }
 
-body[data-page="about"] { background: radial-gradient(68rem 46rem at 82% 5%, rgba(57, 92, 255, .14), transparent 72%), var(--paper); }
+body[data-page=about] { background: radial-gradient(68rem 46rem at 82% 5%, rgba(57, 92, 255, .14), transparent 72%), var(--paper); }
 
 
 
@@ -595,8 +595,8 @@ body[data-page="about"] { background: radial-gradient(68rem 46rem at 82% 5%, rgb
   --signature-mask:url("/assets/author-mark.svg");
 }
 
-body[data-page="home"] .sequence-row>div,
-body[data-page="papers"] .sequence-row>div{position:relative;isolation:isolate}
+body[data-page=home] .sequence-row>div,
+body[data-page=papers] .sequence-row>div{position:relative;isolation:isolate}
 
 /* Reading instrument. */
 .toc a{position:relative;transition:color var(--motion-engage) ease,padding-left var(--motion-engage) var(--ease-engage),opacity var(--motion-engage) ease}
@@ -606,9 +606,9 @@ body[data-page="papers"] .sequence-row>div{position:relative;isolation:isolate}
 .content>section{position:relative;transition:opacity var(--motion-release) ease}
 .content>section::before{content:"";position:absolute;left:clamp(-2.1rem,-3vw,-1.1rem);top:.35rem;width:1px;height:0;background:linear-gradient(var(--signal-soft),transparent);opacity:0;transition:height var(--motion-settle) var(--ease-settle),opacity var(--motion-engage) ease}
 .content>section.is-current::before{height:min(8rem,35%);opacity:.56}
-body[data-tone="part-1"] .content>section.is-current h2{text-shadow:0 0 2.5rem rgba(57,92,255,.03)}
-body[data-tone="part-2"] .content>section.is-current h2{transform:translateX(.035em);text-shadow:-.02em 0 rgba(57,92,255,.025),.02em 0 rgba(242,240,233,.015)}
-body[data-tone="part-3"] .content>section.is-current h2{letter-spacing:-.05em;transform:translateX(-.012em)}
+body[data-tone=part-1] .content>section.is-current h2{text-shadow:0 0 2.5rem rgba(57,92,255,.03)}
+body[data-tone=part-2] .content>section.is-current h2{transform:translateX(.035em);text-shadow:-.02em 0 rgba(57,92,255,.025),.02em 0 rgba(242,240,233,.015)}
+body[data-tone=part-3] .content>section.is-current h2{letter-spacing:-.05em;transform:translateX(-.012em)}
 
 /* Relational hover: the system, not the isolated tile, responds. */
 .sequence-row,.metric,.fact,.series-nav a{--pointer-x:50%;--pointer-y:50%;transition:opacity var(--motion-release) ease,transform var(--motion-release) var(--ease-release),border-color var(--motion-engage) ease,filter var(--motion-release) ease}
@@ -630,8 +630,8 @@ body[data-tone="part-3"] .content>section.is-current h2{letter-spacing:-.05em;tr
   .hero-actions:has(.button:hover) .button:not(:hover){opacity:1}
   .sequence:has(.sequence-row:hover)>.sequence-row:not(:hover){opacity:1;filter:none}
   .paper-hero:has(.button:hover)::after{opacity:calc(var(--stage-opacity) + .018)}
-  body[data-page="home"] .sequence-row:hover>div::after,
-  body[data-page="papers"] .sequence-row:hover>div::after{opacity:.07;filter:blur(.12px) contrast(1.2);transform:translate3d(-.2rem,-50%,0) rotate(-2deg) scale(1.04)}
+  body[data-page=home] .sequence-row:hover>div::after,
+  body[data-page=papers] .sequence-row:hover>div::after{opacity:.07;filter:blur(.12px) contrast(1.2);transform:translate3d(-.2rem,-50%,0) rotate(-2deg) scale(1.04)}
   
 }
 
@@ -653,7 +653,7 @@ html.is-ending .site-footer .footer-wordmark{color:var(--ink)}
   .content>section::before{display:none}
 }
 @media (max-width:44rem) {
-  body[data-page="home"] .sequence-row>div::after,body[data-page="papers"] .sequence-row>div::after{font-size:34vw;right:-5vw;opacity:.012}
+  body[data-page=home] .sequence-row>div::after,body[data-page=papers] .sequence-row>div::after{font-size:34vw;right:-5vw;opacity:.012}
   
   .site-footer::after{width:70vw;right:-18vw;bottom:-1rem}
 }
@@ -682,12 +682,12 @@ html.is-ending .site-footer .footer-wordmark{color:var(--ink)}
 }
 
 /* Decorative transforms may never enlarge the document's scrollable width. */
-body[data-page="home"] .hero{
+body[data-page=home] .hero{
   overflow: clip;
 }
 
 /* Remove the generic script-word trope from the home thesis. */
-body[data-page="home"] .hero h1 em {
+body[data-page=home] .hero h1 em {
   margin: 0;
   color: inherit;
   font-family: var(--display);
@@ -701,9 +701,9 @@ body[data-page="home"] .hero h1 em {
 }
 
 /* Neutral archive surfaces use three restrained temperatures, not blue alone. */
-body[data-page="home"],
-body[data-page="papers"],
-body[data-page="about"] {
+body[data-page=home],
+body[data-page=papers],
+body[data-page=about] {
   background:
     radial-gradient(58rem 38rem at 8% 24%, rgba(183,154,99,.065), transparent 70%),
     radial-gradient(70rem 42rem at 92% -8rem, rgba(57,92,255,.095), transparent 68%),
@@ -712,7 +712,7 @@ body[data-page="about"] {
 }
 
 /* Each paper has a distinct environmental temperature while preserving contrast. */
-body[data-tone="part-1"] {
+body[data-tone=part-1] {
   --signal: #896832;
   --signal-soft: #d1b77d;
   --signal-pale: #ead9b2;
@@ -723,7 +723,7 @@ body[data-tone="part-1"] {
     radial-gradient(52rem 36rem at 10% 72%, rgba(36,70,125,.07), transparent 70%),
     #080808;
 }
-body[data-tone="part-2"] {
+body[data-tone=part-2] {
   --signal: #3e6574;
   --signal-soft: #a8c6d2;
   --signal-pale: #d3e1e6;
@@ -734,7 +734,7 @@ body[data-tone="part-2"] {
     radial-gradient(52rem 38rem at 12% 75%, rgba(71,103,117,.065), transparent 72%),
     #080909;
 }
-body[data-tone="part-3"] {
+body[data-tone=part-3] {
   --signal: #7f3630;
   --signal-soft: #d1816d;
   --signal-pale: #e9b3a5;
@@ -747,13 +747,13 @@ body[data-tone="part-3"] {
 }
 
 /* The trilogy reads as one continuous research sequence. */
-body[data-page="home"] .sequence,
-body[data-page="papers"] .sequence {
+body[data-page=home] .sequence,
+body[data-page=papers] .sequence {
   position: relative;
   isolation: isolate;
 }
-body[data-page="home"] .sequence::before,
-body[data-page="papers"] .sequence::before {
+body[data-page=home] .sequence::before,
+body[data-page=papers] .sequence::before {
   content: "";
   position: absolute;
   z-index: 2;
@@ -765,39 +765,39 @@ body[data-page="papers"] .sequence::before {
   opacity: .54;
   pointer-events: none;
 }
-body[data-page="home"] .sequence-row,
-body[data-page="papers"] .sequence-row {
+body[data-page=home] .sequence-row,
+body[data-page=papers] .sequence-row {
   --row-accent: var(--signal-soft);
   --row-wash: rgba(57,92,255,.06);
   overflow: clip;
 }
-body[data-page="home"] .sequence-row:nth-child(1),
-body[data-page="papers"] .sequence-row:nth-child(1) { --row-accent: #555; --row-wash: rgba(85,85,85,.06); }
-body[data-page="home"] .sequence-row:nth-child(2),
-body[data-page="papers"] .sequence-row:nth-child(2) { --row-accent: #555; --row-wash: rgba(85,85,85,.06); }
-body[data-page="home"] .sequence-row:nth-child(3),
-body[data-page="papers"] .sequence-row:nth-child(3) { --row-accent: #555; --row-wash: rgba(85,85,85,.06); }
-body[data-page="home"] .sequence-row::before,
-body[data-page="papers"] .sequence-row::before,
-body[data-page="home"] .sequence-state,
-body[data-page="papers"] .sequence-state { color: var(--row-accent); }
-body[data-page="home"] a.sequence-row:hover,
-body[data-page="papers"] .sequence-row:hover {
+body[data-page=home] .sequence-row:nth-child(1),
+body[data-page=papers] .sequence-row:nth-child(1) { --row-accent: #555; --row-wash: rgba(85,85,85,.06); }
+body[data-page=home] .sequence-row:nth-child(2),
+body[data-page=papers] .sequence-row:nth-child(2) { --row-accent: #555; --row-wash: rgba(85,85,85,.06); }
+body[data-page=home] .sequence-row:nth-child(3),
+body[data-page=papers] .sequence-row:nth-child(3) { --row-accent: #555; --row-wash: rgba(85,85,85,.06); }
+body[data-page=home] .sequence-row::before,
+body[data-page=papers] .sequence-row::before,
+body[data-page=home] .sequence-state,
+body[data-page=papers] .sequence-state { color: var(--row-accent); }
+body[data-page=home] a.sequence-row:hover,
+body[data-page=papers] .sequence-row:hover {
   background: linear-gradient(90deg, var(--row-wash), transparent 72%);
 }
-body[data-page="papers"] .sequence-title a:focus-visible { outline-color: var(--row-accent); }
+body[data-page=papers] .sequence-title a:focus-visible { outline-color: var(--row-accent); }
 
 /* Research surfaces get material depth without decorative motion. */
-body[data-tone^="part-"] .model,
-body[data-tone^="part-"] .verification,
-body[data-tone^="part-"] .fact,
-body[data-tone^="part-"] .research-table {
+body[data-tone^=part-] .model,
+body[data-tone^=part-] .verification,
+body[data-tone^=part-] .fact,
+body[data-tone^=part-] .research-table {
   box-shadow: inset 0 1px rgba(255,255,255,.018), 0 1.2rem 4rem rgba(0,0,0,.08);
 }
-body[data-tone^="part-"] .content > section {
+body[data-tone^=part-] .content > section {
   scroll-margin-top: 7rem;
 }
-body[data-tone^="part-"] .content > section.is-current > .eyebrow {
+body[data-tone^=part-] .content > section.is-current > .eyebrow {
   text-shadow: 0 0 1.8rem var(--signal-glow);
 }
 
@@ -869,13 +869,13 @@ html.js .gate-probe { display: block; }
   opacity: calc(.22 + (var(--ending, 0) * .68));
   pointer-events: none;
 }
-html.is-ending body[data-page="part3"] .button { --mag-x: 0px !important; --mag-y: 0px !important; }
-html.is-ending body[data-page="part3"] .scroll-meter::before { background: var(--copper); }
-html.is-ending body[data-page="part3"] .site-footer .footer-wordmark { color: #e6ddd6; text-shadow: none; }
+html.is-ending body[data-page=part3] .button { --mag-x: 0px !important; --mag-y: 0px !important; }
+html.is-ending body[data-page=part3] .scroll-meter::before { background: var(--copper); }
+html.is-ending body[data-page=part3] .site-footer .footer-wordmark { color: #e6ddd6; text-shadow: none; }
 
 @media (max-width: 760px) {
-  body[data-page="home"] .sequence::before,
-  body[data-page="papers"] .sequence::before { left: .18rem; }
+  body[data-page=home] .sequence::before,
+  body[data-page=papers] .sequence::before { left: .18rem; }
   .gate-probe-head { grid-template-columns: 1fr; }
   .gate-probe-grid { grid-template-columns: 1fr; }
   .probe-flag-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -892,7 +892,7 @@ html.is-ending body[data-page="part3"] .site-footer .footer-wordmark { color: #e
 
 /* Optical correction for the 320px class only. */
 @media (max-width: 22rem) {
-  body[data-page="home"] .hero h1 {
+  body[data-page=home] .hero h1 {
     max-width: 100%;
     font-size: clamp(3.65rem, 19vw, 4.5rem);
   }
@@ -910,8 +910,8 @@ html.is-ending body[data-page="part3"] .site-footer .footer-wordmark { color: #e
 }
 
 /* Permanent regression guard: retired stage-mark pseudo-elements must never render. */
-body[data-page="home"] .sequence-row > div::after,
-body[data-page="papers"] .sequence-row > div::after {
+body[data-page=home] .sequence-row > div::after,
+body[data-page=papers] .sequence-row > div::after {
   content: none !important;
   display: none !important;
 }

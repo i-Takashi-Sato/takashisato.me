@@ -59,14 +59,14 @@ a:hover {text-decoration-color:var(--signal)}
 .button.primary {color:var(--ink);background:transparent;border-color:var(--ink)}
 .button.primary:hover,.button:hover {color:var(--signal);background:transparent;border-color:var(--signal)}
 /* Identity / first impression: one deliberate conceptual plate, not a dashboard. */
-body[data-page="home"] .identity-hero {display:block;min-height:auto;padding-block:clamp(2.5rem,4.6vw,5rem) clamp(2.5rem,4.6vw,5rem)}
-body[data-page="home"] .identity-hero::before,body[data-page="home"] .identity-hero::after {content:none!important;display:none!important}
+body[data-page=home] .identity-hero {display:block;min-height:auto;padding-block:clamp(2.5rem,4.6vw,5rem) clamp(2.5rem,4.6vw,5rem)}
+body[data-page=home] .identity-hero::before,body[data-page=home] .identity-hero::after {content:none!important;display:none!important}
 .identity-masthead-sep {color:var(--signal);padding-inline:.3rem}
 .identity-masthead {display:flex;gap:1.25rem;justify-content:space-between;border-bottom:1px solid var(--line-strong);padding-bottom:1.1rem;color:var(--ink-faint);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:640}
 .identity-hero-grid {display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:0;align-items:stretch;padding-block:clamp(1.5rem,4vw,4rem) clamp(2.5rem,5vw,5rem)}
 .identity-copy {align-self:center;min-width:0;padding:clamp(2rem,5vw,5rem) clamp(2rem,5.3vw,5.8rem) clamp(2rem,5vw,5rem) 0}
 .identity-overline {color:var(--signal);font-weight:670;font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;margin:0 0 clamp(2.2rem,3.7vw,4rem)}
-body[data-page="home"] .identity-copy h1 {margin:0;max-width:12ch;font-family:var(--display);font-size:clamp(3.25rem,7.4vw,9rem);line-height:1.04;letter-spacing:-.058em;font-weight:520;text-wrap:balance;color:var(--ink)}
+body[data-page=home] .identity-copy h1 {margin:0;max-width:12ch;font-family:var(--display);font-size:clamp(3.25rem,7.4vw,9rem);line-height:1.04;letter-spacing:-.058em;font-weight:520;text-wrap:balance;color:var(--ink)}
 .identity-thesis {margin:clamp(1.5rem,2.8vw,2.6rem) 0 .75rem}
 .identity-detail {max-width:35rem;color:var(--ink-soft);font-size:clamp(1rem,.45vw + .86rem,1.125rem);line-height:1.65;margin:0 0 1.7rem}
 .identity-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 2rem}
@@ -156,11 +156,11 @@ body[data-page] .sequence-row:hover .sequence-title {color:var(--signal);transfo
  .brand-mark {width:1.65rem;height:1.65rem}
  .site-nav {gap:0}
  .site-nav a {font-size:.75rem;padding-inline:.45rem}
- body[data-page="home"] .identity-hero {padding-block:2.25rem 3.25rem}
+ body[data-page=home] .identity-hero {padding-block:2.25rem 3.25rem}
  .identity-masthead {font-size:.68rem;letter-spacing:.06em;gap:.5rem}
  .identity-masthead span:last-child {text-align:right}
  .identity-hero-grid {padding-block:1.25rem 1.5rem;gap:1.4rem}
- body[data-page="home"] .identity-copy h1 {font-size:clamp(2.9rem,11vw,5rem);max-width:12ch;letter-spacing:-.05em}
+ body[data-page=home] .identity-copy h1 {font-size:clamp(2.9rem,11vw,5rem);max-width:12ch;letter-spacing:-.05em}
  .identity-thesis {margin-top:1.35rem}
  .identity-art {min-height:0;padding:1.25rem}
  .identity-art-head {font-size:.62rem}
@@ -198,8 +198,8 @@ body .paper-layout .toc a[aria-current="location"] {
 
 /* Final composite audit: old theme selectors must not leave dark text on dark pages. */
 body{min-width:0}
-body[data-page="home"],body[data-page="papers"],body[data-page="about"]{background:var(--paper);color:var(--ink)}
-body[data-tone="part-1"],body[data-tone="part-2"],body[data-tone="part-3"]{
+body[data-page=home],body[data-page=papers],body[data-page=about]{background:var(--paper);color:var(--ink)}
+body[data-tone=part-1],body[data-tone=part-2],body[data-tone=part-3]{
 --signal:#303030;--signal-soft:#303030;--signal-pale:#616161;
 background:var(--paper);color:var(--ink)
 }
@@ -287,8 +287,8 @@ body[data-tone] .paper-hero .apparatus-label {
 
 /* The retired oversized watermark produced 16px of phantom horizontal scroll at 320px.
    It has no scholarly meaning and is excluded from the new catalogue grammar. */
-body[data-page="home"] .sequence-row > div::after,
-body[data-page="papers"] .sequence-row > div::after {
+body[data-page=home] .sequence-row > div::after,
+body[data-page=papers] .sequence-row > div::after {
   display:none!important;
   content:none!important;
 }
