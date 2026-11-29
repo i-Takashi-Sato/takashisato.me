@@ -8,7 +8,7 @@
   }
   html body[data-page=home] .identity-overline { display: none; }
   html body[data-page=home] .identity-art {
-    background: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),#141414 url("/assets/research-metal.webp") center/cover no-repeat;
+    background: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),#141414 var(--metal-full) center/cover no-repeat;
   }
   html body[data-page=about] .portrait-chamber {
     background-image: linear-gradient(110deg,rgba(18,18,18,.62),rgba(18,18,18,.48) 58%,rgba(18,18,18,.72)),url("/assets/author-paper.webp");
@@ -80,11 +80,46 @@
   }
   html body[data-tone^=part-] .button>span { line-height: 1; }
   @media (width < 900px) {
-    html body[data-page=home] .identity-art { background-image: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),url("/assets/research-metal-small.webp"); }
+    html body[data-page=home] .identity-art { background-image: linear-gradient(135deg,rgba(20,20,20,.40),rgba(20,20,20,.10)),var(--metal-small); }
   }
   @media (max-width: 760px) {
     html body:is([data-page=home],[data-page=papers],[data-page=publications],[data-page=about],[data-tone^=part-]) *:is(.identity-actions,.paper-actions) { gap: 1.6rem; }
     html body[data-page=about] .portrait-signature { width: min(100%,11.5rem); justify-self: start; margin-top: 1.4rem; }
     html body[data-tone^=part-] .content section>p:not(.eyebrow,.caveat,.protocol-note) { font-size: 1.125rem; }
   }
+}
+
+/* C2 — equal-height bilingual identity; signature right on desktop, below on mobile.
+   C — vertical index, horizontal argument. Screen design only. */
+@media screen and (forced-colors:none){
+html body[data-page=about] .portrait-grid{display:grid!important;grid-template-columns:max-content max-content minmax(0,1fr);grid-template-areas:"name ja sig";align-items:end!important;column-gap:clamp(1.5rem,3vw,3rem)}
+html body[data-page=about] .portrait-name{display:contents}
+html body[data-page=about] .portrait-name h1{grid-area:name;align-self:start}
+html body[data-page=about] .portrait-name [lang=ja]{grid-area:ja;align-self:start;margin:0!important;writing-mode:vertical-rl;text-orientation:upright;font-size:calc(clamp(3.5rem,14vw,6.5rem) * .385)!important;line-height:1!important;letter-spacing:.27em!important;padding-top:calc(clamp(3.5rem,14vw,6.5rem) * .17);opacity:.92}
+html body[data-page=about] .portrait-signature{grid-area:sig;justify-self:end!important;align-self:end}
+@media(max-width:760px){
+html body[data-page=about] .portrait-grid{grid-template-columns:max-content max-content minmax(0,1fr);grid-template-areas:"name ja ." "sig sig sig";column-gap:1rem;row-gap:1.4rem}
+html body[data-page=about] .portrait-name [lang=ja]{font-size:calc(clamp(3.5rem,14vw,6.5rem) * .335)!important;letter-spacing:.24em!important}
+html body[data-page=about] .portrait-signature{justify-self:start!important;width:min(12.5rem,58vw)!important;margin:0!important}
+}
+/* Text-zoom safety: fall back to horizontal identity relative to container text size. */
+html body[data-page=about] .portrait-inner{container-type:inline-size;container-name:portrait}
+@container portrait (max-width:17em){
+html body[data-page=about] .portrait-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"name" "ja" "sig"!important}
+html body[data-page=about] .portrait-name [lang=ja]{writing-mode:horizontal-tb!important;padding-top:0!important;font-size:clamp(1.05rem,1.5vw,1.4rem)!important;letter-spacing:.42em!important}
+}
+#japanese *:is(.section-head,.record-row,.ja-evidence){display:grid!important;grid-template-columns:clamp(2.2rem,4vw,3.4rem) minmax(0,1fr)!important;column-gap:clamp(1.4rem,3.5vw,3.5rem)!important;align-items:start!important}
+#japanese .section-head>.label,#japanese .record-row>div:first-child>.label,#japanese .ja-evidence>h3{writing-mode:vertical-rl;text-orientation:mixed;margin:0!important;line-height:1.1!important;letter-spacing:.28em!important;font-size:.84rem!important;color:#575757!important;justify-self:center;border-left:1px solid rgba(20,20,20,.18);padding-left:.55rem}
+#japanese .record-row{grid-template-areas:"lab q" "lab body"}
+#japanese .record-row>div:first-child{display:contents}
+#japanese .record-row>div:first-child>.label{grid-area:lab;align-self:start}
+#japanese .record-row>div:first-child>h3{grid-area:q;margin:0 0 1.1rem!important;font-size:clamp(1.35rem,1.1rem + .8vw,1.85rem)!important;line-height:1.4!important;letter-spacing:.02em!important;font-weight:500!important}
+#japanese .record-row>div:last-child{grid-area:body}
+#japanese .record-row>div:last-child>p,#japanese .ja-evidence p,#japanese .section-head .section-intro{max-width:37em!important}
+#japanese .ja-evidence>h3{font-weight:500!important;font-family:var(--apparatus,"Inter Variable"),"Hiragino Sans","Noto Sans CJK JP",sans-serif!important}
+@media(max-width:760px){
+#japanese *:is(.section-head,.record-row,.ja-evidence){grid-template-columns:1.6rem minmax(0,1fr)!important;column-gap:.9rem!important}
+#japanese .section-head>.label,#japanese .record-row>div:first-child>.label,#japanese .ja-evidence>h3{font-size:.76rem!important;letter-spacing:.2em!important;padding-left:.4rem}
+html body *:is(.ja-evidence p,[lang=ja]>p,section[lang=ja] p){text-align:start!important;text-justify:auto!important}
+}
 }

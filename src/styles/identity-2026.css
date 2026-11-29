@@ -70,7 +70,7 @@ body[data-page=home] .identity-copy h1 {margin:0;max-width:12ch;font-family:var(
 .identity-thesis {margin:clamp(1.5rem,2.8vw,2.6rem) 0 .75rem}
 .identity-detail {max-width:35rem;color:var(--ink-soft);font-size:clamp(1rem,.45vw + .86rem,1.125rem);line-height:1.65;margin:0 0 1.7rem}
 .identity-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 2rem}
-.identity-art {margin:0;min-width:0;background:linear-gradient(135deg,rgba(20,20,20,.46),rgba(20,20,20,.12)),#141414 url("/assets/research-metal.webp") center/cover no-repeat;color:#F5F5F4;padding:clamp(1.6rem,2.5vw,3rem);display:flex;min-height:clamp(33rem,49vw,43rem);flex-direction:column;justify-content:space-between;border:0;box-shadow:none}
+.identity-art {margin:0;min-width:0;background:linear-gradient(135deg,rgba(20,20,20,.46),rgba(20,20,20,.12)),#141414 var(--metal-full) center/cover no-repeat;color:#F5F5F4;padding:clamp(1.6rem,2.5vw,3rem);display:flex;min-height:clamp(33rem,49vw,43rem);flex-direction:column;justify-content:space-between;border:0;box-shadow:none}
 .identity-art-head {display:flex;justify-content:space-between;gap:.6rem 1.2rem;color:#D5D5D5;font-size:.69rem;font-family:var(--sans);letter-spacing:.1em;text-transform:uppercase}
 
 
@@ -105,7 +105,8 @@ body[data-page] .sequence-row:hover .sequence-title {color:var(--signal);transfo
 
 .paper-subtitle,.paper-meta{color:var(--ink-soft)}
 .paper-apparatus {filter:grayscale(1)}
-.page-hero::before,.page-hero::after,.paper-hero::before{opacity:.12}
+.page-hero::before,
+.paper-hero::before {opacity:.12}
 .breadcrumbs a,.breadcrumbs span {color:var(--ink-faint);font-size:.82rem}
 .paper-layout {align-items:start}
 .toc {border-color:var(--line)}

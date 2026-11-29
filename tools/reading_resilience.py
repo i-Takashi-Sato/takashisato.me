@@ -98,6 +98,38 @@ def run(engine: str) -> int:
                 if not page.locator("main h1").is_visible():
                     problems.append("main heading is not visible")
                 metrics = page.evaluate(MEASURE)
+                if name == "about" and mode != "print":
+                    identity = page.evaluate("""() => {
+                      const nodes = [...document.querySelectorAll('.portrait-name h1,.portrait-name [lang=ja]')];
+                      return nodes.map(el => {
+                        const r = el.getBoundingClientRect(), range = document.createRange();
+                        range.selectNodeContents(el);
+                        const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+                        return {text: el.textContent.trim(), writingMode: getComputedStyle(el).writingMode,
+                          width: r.width, height: r.height, left: r.left, right: r.right,
+                          textFits: rects.length > 0 && rects.every(r => r.left >= -3 && r.right <= innerWidth + 3)};
+                      });
+                    }""")
+                    metrics["authorIdentity"] = identity
+                    if len(identity) != 2 or any(row["width"] <= 0 or row["height"] <= 0 or row["left"] < -3 or row["right"] > width + 3 or not row["textFits"] for row in identity):
+                        problems.append("author identity text is clipped, outside viewport, or collapsed")
+                    if mode == "large-text" and (len(identity) != 2 or identity[1]["writingMode"] != "horizontal-tb"):
+                        problems.append("author identity does not fall back to horizontal Japanese at 200% text")
+                    if mode == "reflow" and (len(identity) != 2 or identity[1]["writingMode"] != "vertical-rl"):
+                        problems.append("author identity not vertically composed at 320px default text")
+                if name == "papers" and mode not in ("print", "forced-colors"):
+                    typography = page.evaluate("""() => {
+                      const labels = [...document.querySelectorAll('#japanese .section-head>.label,#japanese .record-row>div:first-child>.label,#japanese .ja-evidence>h3')];
+                      const prose = [...document.querySelectorAll('#japanese p:not(.label),#japanese .record-row h3,#japanese .section-head h2')];
+                      return {count: labels.length, vertical: labels.every(el => getComputedStyle(el).writingMode === 'vertical-rl'),
+                        horizontal: prose.every(el => getComputedStyle(el).writingMode === 'horizontal-tb'),
+                        leftAligned: [...document.querySelectorAll('#japanese p:not(.label)')].every(el => ['start','left'].includes(getComputedStyle(el).textAlign))};
+                    }""")
+                    metrics["japaneseTypography"] = typography
+                    if typography["count"] < 5 or not typography["vertical"] or not typography["horizontal"]:
+                        problems.append("Japanese index/argument writing-mode contract violated")
+                    if width <= 760 and not typography["leftAligned"]:
+                        problems.append("narrow Japanese prose is not start-aligned")
                 if mode != "print" and metrics["scrollWidth"] > metrics["viewport"] + 3:
                     problems.append("document horizontal overflow")
                 if mode != "print" and metrics["outside"]:
