@@ -6,6 +6,7 @@ from textwrap import dedent
 
 from .layout import breadcrumbs, head, shell_page
 from .model import (
+    ABOUT_UPDATED,
     AUTHOR,
     AUTHOR_ID,
     PAPERS,
@@ -517,6 +518,11 @@ def about_page() -> str:
         f'<div><dt>{escape(label)}</dt><dd><a href="{escape(url, quote=True)}" target="_blank" rel="me noopener noreferrer">{escape(handle)} <span aria-hidden="true">↗</span></a></dd></div>'
         for label, handle, url in SOCIAL_PROFILES
     )
+    social_section = (
+        f'<h2 class="eyebrow portrait-contact">Social profiles</h2>\n'
+        f'                <dl>\n                  {social_rows}\n                </dl>'
+        if social_rows else ""
+    )
     schema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -526,7 +532,7 @@ def about_page() -> str:
                 "@id": f"{SITE}/about.html#profile",
                 "url": f"{SITE}/about.html",
                 "name": "Takashi Sato (佐藤貴士) · Author Record",
-                "dateModified": "2026-11-28",
+                "dateModified": ABOUT_UPDATED,
                 "description": "Independent research in Sapporo, Japan. Current research: AI governance.",
                 "mainEntity": {"@id": AUTHOR_ID},
             },
@@ -573,10 +579,7 @@ def about_page() -> str:
                   <div><dt>SSRN</dt><dd><a href="https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=9540672" target="_blank" rel="me noopener noreferrer">Author 9540672 <span aria-hidden="true">↗</span></a></dd></div>
                   <div><dt>Google Scholar</dt><dd><a href="{SCHOLAR_URL}" target="_blank" rel="me noopener noreferrer">Author profile <span aria-hidden="true">↗</span></a></dd></div>
                 </dl>
-                <h2 class="eyebrow portrait-contact">Social profiles</h2>
-                <dl>
-                  {social_rows}
-                </dl>
+                {social_section}
                 <h2 class="eyebrow portrait-contact">Correspondence</h2>
                 <a class="portrait-mail" href="mailto:i@takashisato.me">i@takashisato.me</a>
               </div>

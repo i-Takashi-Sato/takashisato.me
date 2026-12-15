@@ -223,6 +223,13 @@ def audit_html(errors: list[str]) -> None:
         }
         if identity_links != expected_identity_links:
             fail(errors, f"{rel}: rel=me identity links mismatch: {sorted(identity_links)}")
+        visible_identity_links = {
+            href for href, attrs in parser.hrefs if "me" in attrs.get("rel", "").split()
+        }
+        if visible_identity_links != expected_identity_links:
+            fail(errors, f"{rel}: visible identity links mismatch: {sorted(visible_identity_links)}")
+        if rel == "about.html" and ("Social profiles" in text) != bool(SOCIAL_PROFILES):
+            fail(errors, "about.html: social heading must match the published profiles")
 
         for label, handle, url in SOCIAL_PROFILES:
             matches = [attrs for href, attrs in parser.hrefs if href == url]
