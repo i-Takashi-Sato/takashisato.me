@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import date
 import re
 
-from .model import PAPERS, SITE, UPDATED, paper_url
+from .model import ABOUT_UPDATED, PAPERS, SITE, UPDATED, paper_url
 from .publications import Publication, released_publications, validate_publications
 
 
@@ -44,7 +44,7 @@ def public_pages(records: tuple[Publication, ...] | None = None) -> tuple[Public
         PublicPage("/publications/", "2026-11-28"),
         PublicPage("/papers/", "2026-11-28"),
         *(PublicPage(work.path, TRILOGY_PAGE_DATES.get(work.path, work.revised or work.published)) for work in records),
-        PublicPage("/about.html", "2026-11-28"),
+        PublicPage("/about.html", ABOUT_UPDATED),
         PublicPage("/colophon.html", "2026-11-29"),
         PublicPage("/privacy.html", UPDATED),
         PublicPage("/security.html", UPDATED),

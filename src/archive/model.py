@@ -48,12 +48,10 @@ def publication_collection_refs() -> list[dict[str, str]]:
     return [{"@id": collection_id} for collection_id in PUBLISHED_COLLECTIONS]
 
 SCHOLAR_URL: Final = "https://scholar.google.com/citations?user=tN4zV68AAAAJ"
-# Public accounts explicitly approved by the author, separate from scholarly IDs.
-SOCIAL_PROFILES: Final = (
-    ("X", "@takashisato_me", "https://x.com/takashisato_me"),
-    ("Instagram", "@takashisato.me", "https://www.instagram.com/takashisato.me/"),
-)
+# Only explicitly approved public profiles belong here (label, handle, URL).
+SOCIAL_PROFILES: Final[tuple[tuple[str, str, str], ...]] = ()
 
+ABOUT_UPDATED: Final = "2026-12-16"
 UPDATED: Final = "2026-11-28"
 PAPER_REVISION_DATE: Final = "2026-11-28"
 VERSION: Final = "6.3"
